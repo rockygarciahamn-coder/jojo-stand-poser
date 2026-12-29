@@ -93,20 +93,38 @@ main{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 [hidden]{display:none!important}
 @media(max-height:560px){#song{padding-block:8px 9px}#song i+i{display:none}#list{min-height:0}#list img,#list i{height:48px}#list button{width:80px}}
 @media(max-width:520px){#ctl button{padding:0 12px}#prev,#next{display:none}}
-/* A song's video opens right under the card and stays there when the card closes. */
 #bar a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;color:#d8d2e0;font-weight:600;text-decoration:none}#bar a:hover{color:#ffe9a8}
-#page .src{display:flex;flex-wrap:wrap;gap:0 18px}
-#now,#tube{display:none}.playing #now{display:flex}.playing #tube{display:grid}
-#now{gap:8px;align-items:center;padding:9px 14px 0 18px}#now p{flex:1;margin:0;line-height:1.3}#now b{font-weight:600}#now span{color:#d8d2e0}
-#now button{flex:none;width:44px;height:44px;padding:0;background:#332b3f;color:#fffdf6;border-radius:4px;font-size:20px;line-height:1}#now button:hover{background:#4b4256}#now .go{display:none}
-#tube{background:#15101c;align-content:center;animation:rise .45s cubic-bezier(.2,1,.3,1)}#tube iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;background:#000}
-@keyframes rise{from{transform:translateY(50%);opacity:0}}
-.playing{grid-template-columns:minmax(0,1fr) clamp(380px,40vw,440px)}.playing main{grid-column:1/3}.playing #bar{gap:0}#q{min-width:138px}
-@media(max-width:699px){.playing{grid-template-columns:minmax(0,1fr)}.playing main{grid-column:1}}
-@media(max-width:699px),(max-height:560px){.playing #bar,.playing #list,.playing #song,.playing #who,.playing #prev,.playing #next{display:none}.playing h1{font-size:28px}#now{padding:6px 10px}#now .go{display:block}}
-@media(min-width:560px) and (max-height:560px){.playing{grid-template-columns:minmax(0,1fr) min(356px,44vw)}.playing main{grid-column:1}.playing footer{grid-area:2/1}.playing #tube{grid-area:1/2/3/3}}
+#page .src{display:flex;flex-wrap:wrap;gap:0 18px}#q{min-width:138px}
+@media(max-height:420px){#stats{top:max(8px,calc(50% - 54px))}}@media(max-height:311px){#bar{display:none}}
+#song i.dead{display:block;color:#ffe9a8}#stage.held:focus-visible{outline:none;box-shadow:none}
+/* Songs: YouTube only allows sound while its player is on screen and at least 200 by 200. So it stays that small, and grows when the card opens. */
+body{grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr)}main{grid-area:main}footer{grid-area:foot}
+.playing{grid-template:"main main" minmax(0,1fr) "now now" auto "foot tube" auto/minmax(0,1fr) 200px}
+.open.playing{grid-template:"main main" minmax(0,1fr) "now tube" auto "foot tube" auto/minmax(0,1fr) clamp(380px,40vw,440px)}
+#now,#tube{display:none;background:#15101c;color:#fffdf6}.playing #now{grid-area:now;display:flex}.playing #tube{grid-area:tube;display:grid}.playing #bar{gap:0}
+#now{gap:10px;align-items:center;justify-content:space-between;padding:9px 14px 0 18px}#now p{margin:0;line-height:1.3}#now b,#now em{font-weight:600}#now p span{color:#d8d2e0}#now p span:not(:empty)::before{content:", "}
+#now em{font-style:normal;color:#ffe9a8}#now em:not(:empty){margin-left:12px}
+#now div{flex:none;display:flex;gap:5px}#now button{min-width:44px;min-height:44px;padding:0 14px;background:#332b3f;color:#fffdf6;border-radius:4px}#now button:hover{background:#4b4256}
+#now .go{padding:0;font-size:20px;line-height:1}#now .go,#stop i{display:none}#stop i{font:20px/1 Rubik,sans-serif}
+#tube{align-content:center;min-height:200px}#tube iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;background:#000}
+.open.playing #tube{transform-origin:100% 100%;animation:grow .45s cubic-bezier(.2,1,.3,1)}@keyframes grow{from{transform:scale(.6)}}
+@media(max-width:699px),(max-height:560px){
+.playing{grid-template:"main main" minmax(0,1fr) "foot foot" auto "tube now" auto/200px minmax(0,1fr)}.open.playing{grid-template:"main" minmax(0,1fr) "now" auto "tube" auto/minmax(0,1fr)}
+.playing #song,.playing #who,.playing #prev,.playing #next,.open.playing footer{display:none}.playing h1{font-size:28px}
+.playing #bar{padding:6px 10px 0}.playing #list{min-height:0;padding:6px 10px 10px}.playing #list img,.playing #list i{height:48px}.playing #list button{width:80px}
+#now{padding:6px 10px}#now p{flex:1;font-size:15px;overflow:hidden}.open #now .go,.open #stop i{display:block}.open #stop span{display:none}
+body:not(.open) #now{flex-direction:column;align-items:stretch;padding:12px 8px 8px 12px;gap:8px}body:not(.open) #now div{flex-wrap:wrap}body:not(.open) #stop{flex:1}
+body:not(.open) #now p>*{display:block}body:not(.open) #now p span::before{content:none}body:not(.open) #now em:not(:empty){margin:6px 0 0}.open.playing #tube{transform-origin:0 100%}}
+@media(max-width:699px) and (max-height:639px),(max-height:560px){.playing #bar{display:none}}
+@media(min-width:560px) and (max-height:560px){
+.playing{grid-template:"main tube" minmax(0,1fr) "foot now" auto/minmax(0,1fr) clamp(200px,36vw,240px)}.open.playing{grid-template:"main tube" minmax(0,1fr) "main now" auto/minmax(0,1fr) min(356px,44vw)}
+body #now,body:not(.open) #now{flex-direction:row;align-items:center;padding:6px 8px 8px 14px}#now p{font-size:14px}body #now p>*{display:block}#now p span:not(:empty)::before{content:none}body #now em:not(:empty){margin:2px 0 0}body:not(.open) #stop{flex:none}#stop i{display:block}#stop span{display:none}
+.open.playing #tube{transform-origin:100% 50%}}
+@media(max-width:559px) and (max-height:519px),(min-width:560px) and (max-height:311px){.playing footer{display:none}#now .go,#stop i{display:block}#stop span{display:none}}
+@media(min-width:560px) and (max-height:311px){.playing{grid-template:"main tube" minmax(0,1fr) "now tube" auto/minmax(0,1fr) 200px}.open.playing{grid-template:"main tube" minmax(0,1fr) "now tube" auto/minmax(0,1fr) min(356px,44vw)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head><body>
+<script>{let on=true;try{on=localStorage.getItem("songs")!=="off"}catch{}document.body.classList.toggle("playing",on)}</script>
 <main>
 <div id="sfx" aria-hidden="true"><b style="left:5%;top:34%;transform:rotate(-8deg)">ゴ</b><b style="left:17%;top:56%;transform:rotate(6deg) scale(.8)">ゴ</b><b style="right:6%;top:12%;transform:rotate(9deg)">ゴ</b><b style="right:16%;top:44%;transform:rotate(-5deg) scale(.85)">ゴ</b></div>
 <canvas id="stage" tabindex="0" aria-label="3D stand. Drag to spin, pinch or scroll to zoom, arrow keys to turn."></canvas>
@@ -118,7 +136,8 @@ main{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 <div id="pull"><button id="stats" aria-expanded="false" aria-controls="card">Stats</button>
 <aside id="card" aria-label="Stand stats"><div id="sheet"><button id="shut" aria-label="Close stats">×</button><div id="page" tabindex="0" role="group" aria-label="Stats and powers"></div><button id="more"></button></div><div id="song"></div></aside></div>
 </main>
-<footer><div id="now" role="group" aria-label="Song"><button class="go" id="back" aria-label="Previous stand">←</button><p role="status"></p><button class="go" id="fwd" aria-label="Next stand">→</button><button id="stop" aria-label="Stop the song">×</button></div><div id="bar"></div><div id="list"></div></footer>
+<section id="now" aria-label="Song"><p role="status"><b></b><span></span><em></em></p><div><button class="go" id="back" aria-label="Previous stand">←</button><button class="go" id="fwd" aria-label="Next stand">→</button><button id="stop" aria-label="Stop songs"><span>Stop songs</span><i aria-hidden="true">×</i></button></div></section>
+<footer><div id="bar"></div><div id="list"></div></footer>
 <div id="tube"></div>
 <noscript><p style="padding:20px">This page needs JavaScript to show the stands.</p></noscript>
 <script src="lib/three.min.js"></script>
@@ -127,7 +146,7 @@ main{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 {
 const $=id=>document.getElementById(id),T=window.THREE,root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let all=[],cur=null,model=null,part=0,jojo=true,t=1,spin=!calm,thumbs={},facts=null,open=false,song='',wait=0,pull=0,view=[1,1,0];
+let all=[],cur=null,model=null,part=0,jojo=true,t=1,spin=!calm,thumbs={},facts=null,open=false,on=document.body.classList.contains('playing'),yt=null,up=false,song='',dead='',live=false,tapped=false,wait=0,picked=-1e4,pull=0,view=[1,1,0];
 const light=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>120};
 
 // ---------- scene ----------
@@ -188,7 +207,7 @@ function show(s,push=true){if(!s)return;
   document.body.style.setProperty('--dot',light(s.bg)?'rgba(0,0,0,.13)':'rgba(255,255,255,.13)');
   $('name').textContent=s.name;$('who').textContent=`Part ${s.part}, ${s.user}`;
   if(push){try{history.replaceState(null,'','#'+s.id)}catch{}}
-  home();mark();card();if(song){clearTimeout(wait);wait=setTimeout(()=>song&&play(),600)}}
+  home();mark();card();follow()}
 function mark(){for(const b of $('list').querySelectorAll('button')){const on=b.dataset.id===cur.id;b.setAttribute('aria-current',on);
   if(on){const l=$('list'),x=b.offsetLeft-l.offsetLeft-(l.clientWidth-b.offsetWidth)/2;l.scrollTo({left:x,behavior:calm?'auto':'smooth'})}}}
 const shown=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(s=>(!part||s.part===part)&&(!q||(s.name+' '+s.user).toLowerCase().includes(q)))};
@@ -206,13 +225,14 @@ function turn(on){spin=on;$('spin').setAttribute('aria-pressed',on)}
 $('normal').onclick=()=>pose(false);$('jojo').onclick=()=>pose(true);
 $('spin').onclick=()=>turn(!spin);$('reset').onclick=()=>model&&home();
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('stage').addEventListener('keydown',e=>{const k={ArrowLeft:-.2,ArrowRight:.2}[e.key];
+$('stage').addEventListener('pointerdown',()=>$('stage').classList.add('held'));$('stage').addEventListener('blur',()=>$('stage').classList.remove('held'));
+$('stage').addEventListener('keydown',e=>{$('stage').classList.remove('held');const k={ArrowLeft:-.2,ArrowRight:.2}[e.key];
   if(k&&model){e.preventDefault();turn(false);cam.position.sub(orb.target).applyAxisAngle(new T.Vector3(0,1,0),k).add(orb.target);orb.update()}
   if(e.key===' '){e.preventDefault();pose(!jojo)}});
 addEventListener('hashchange',()=>{const s=all.find(x=>'#'+x.id===location.hash);if(s&&s!==cur)show(s,false)});
 {const bar=$('bar');for(const[p,n]of[[0,'All'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[6,'Part 6'],[7,'Part 7'],[8,'Part 8'],[9,'Part 9']]){const b=document.createElement('button');
   b.textContent=n;b.setAttribute('aria-pressed',p===0);b.onclick=()=>{part=p;for(const x of bar.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);list()};bar.append(b)}
-  const q=document.createElement('input');q.id='q';q.type='search';q.placeholder='Find a stand';q.setAttribute('aria-label','Find a stand or its user');q.oninput=list;const a=document.createElement('a');a.href='credits.html';a.target='_blank';a.textContent='Credits';bar.append(q,a)}
+  const q=document.createElement('input');q.id='q';q.type='search';q.placeholder='Find a stand';q.setAttribute('aria-label','Find a stand or its user');q.oninput=list;const a=document.createElement('a');a.href='credits.html';a.textContent='Credits';bar.append(q,a)}
 
 // ---------- stats card ----------
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -238,8 +258,8 @@ function card(wait='0ms'){$('pull').style.setProperty('--w',wait);const p=$('pag
   const d=put(el('dl'));for(const[k,v]of f.facts){const dd=el('dd');const to=k==='Stand'&&all.find(s=>s.name===v);
     if(to){const b=el('button','',v);b.onclick=()=>show(to);dd.append(b)}else dd.textContent=v;d.append(el('dt','',k),dd)}
   put(el('h3','',cur.id==='iggy'?'About him':'Powers'));const u=put(el('ul'));for(const x of f.powers)u.append(el('li','',x));
-  const src=put(el('p','src'));for(const[t,u]of[['Facts from the JoJo Wiki',f.wiki],[f.by?'Model by '+f.by:'Model made for this site','credits.html#'+cur.id]]){const w=el('a','',t);w.href=u;w.target='_blank';w.rel='noopener';src.append(w)}
-  const s=f.song,q=el('div'),a=el('button');q.append(el('b','',s.title),el('i','',s.by),el('i','',s.why));a.id='play';a.onclick=()=>song?stop():play(true);bar.append(q,a);label();hint()}
+  const src=put(el('p','src'));for(const[t,u]of[['Facts from the JoJo Wiki',f.wiki],[f.by?'Model by '+f.by:'Model made for this site','credits.html#'+cur.id]]){const w=el('a','',t);w.href=u;if(u===f.wiki){w.target='_blank';w.rel='noopener'}src.append(w)}
+  const s=f.song,q=el('div'),a=el('button');q.append(el('b','',s.title),el('i','',s.by),el('i',dead?'dead':'',dead||s.why));a.id='play';a.onclick=()=>live?stop():start();bar.append(q,a);label();hint()}
 // A tab at the foot of the page points to the powers while they are out of sight.
 function hint(){const p=$('page'),h=p.querySelector('h3'),on=open&&!!h&&h.getBoundingClientRect().bottom>p.getBoundingClientRect().bottom-16;
   if(h)$('more').textContent=h.textContent+' ↓';$('more').classList.toggle('on',on)}
@@ -250,20 +270,40 @@ function stats(on){if(on===open)return;open=on;if(on&&cur)card('170ms');
 $('stats').onclick=()=>stats(!open);$('shut').onclick=()=>{stats(false);$('stats').focus()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open){if($('card').contains(document.activeElement))$('stats').focus();stats(false)}});
 // ---------- songs ----------
-// YouTube's own player, loaded only when someone asks for a song. It follows the stand from then on.
+// YouTube's own player stays on screen, as its rules ask, and follows the stand. Browsers hold back sound until the first tap, so that tap starts the song.
+const touch=matchMedia('(pointer:coarse)').matches,iphone=touch&&/Apple/.test(navigator.vendor),tap=touch?'Tap':'Click';
+const save=()=>{try{localStorage.setItem('songs',on?'on':'off')}catch{}},nudge=t=>{$('now').querySelector('em').textContent=t};
+let api=null;const youtube=()=>api=api||new Promise((yes,no)=>{const s=el('script');window.onYouTubeIframeAPIReady=yes;s.onerror=()=>{api=null;s.remove();no()};s.src='https://www.youtube.com/iframe_api';document.head.append(s)});
 function label(){const a=$('play');if(!a)return;const s=facts[cur.id].song,i=sv('svg',{viewBox:'0 0 16 18','aria-hidden':'true'});
-  i.append(sv('path',{d:song?'M1 2h14v14H1z':'M1 1v16l14-8z',fill:'currentColor'}));a.replaceChildren(i,el('span','',song?'Stop':'Play'),el('small','','YouTube video'));
-  a.setAttribute('aria-label',`${song?'Stop':'Play'} ${s.title} by ${s.by}`)}
-function play(tapped){clearTimeout(wait);const s=facts[cur.id].song;$('now').querySelector('p').replaceChildren(el('b','',s.title),el('span','',', '+s.by));
-  if(song!==s.v){song=s.v;const i=el('iframe');i.title=`${s.title} by ${s.by}, YouTube video`;i.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';i.allowFullscreen=true;
-    i.referrerPolicy='strict-origin-when-cross-origin';i.src=`https://www.youtube.com/embed/${s.v}?autoplay=1&playsinline=1&rel=0`;$('tube').replaceChildren(i)}
-  document.body.classList.add('playing');label();if(tapped&&!$('play').offsetParent)$('stop').focus()}
-function stop(){clearTimeout(wait);song='';$('tube').textContent='';document.body.classList.remove('playing');label();mark();$(open?'play':'stats').focus()}
+  i.append(sv('path',{d:live?'M1 2h14v14H1z':'M1 1v16l14-8z',fill:'currentColor'}));a.replaceChildren(i,el('span','',live?'Stop':'Play'),el('small','','YouTube video'));
+  a.setAttribute('aria-label',`${live?'Stop':'Play'} ${s.title} by ${s.by}`)}
+function player(v){song=v;let me=null;const spot=el('div'),late=setTimeout(()=>me===yt&&quiet(),20000);$('tube').replaceChildren(spot);
+  youtube().then(()=>{if(!spot.isConnected)return clearTimeout(late);
+    me=yt=new YT.Player(spot,{videoId:v,playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
+      onReady(){clearTimeout(late);if(me!==yt)return;up=true;dead='';
+        // iPhones always refuse sound before a tap, so wait for one there.
+        if(iphone){nudge(tap+' anywhere to start');const w=facts[cur.id].song.v;if(w!==song)me.cueVideoById(song=w)}else tune(true)},
+      onStateChange(e){if(me!==yt)return;if(!on){if(e.data===1||e.data===3)me.stopVideo()}else if(e.data===1){nudge('');if(!live){live=true;label()}}},
+      onAutoplayBlocked(){if(me!==yt||!on)return;live=false;label();nudge(tap+(tapped?' the video':' anywhere')+' to start')}}})},()=>{clearTimeout(late);quiet()})}
+// Bring the player to the stand on screen. With go, also start a song that is waiting.
+function tune(go){clearTimeout(wait);if(!on||!facts)return;const v=facts[cur.id].song.v;
+  if(!$('tube').firstChild)player(v);else if(up){if(v!==song)yt.loadVideoById(song=v);else if(go)yt.playVideo()}}
+// The first pick loads at once. While someone flips through quickly, only the stand they stop on does.
+function follow(){if(!on||!facts)return;const s=facts[cur.id].song,[b,by]=$('now').querySelectorAll('b,p span'),now=performance.now(),quick=now-picked<700;b.textContent=s.title;by.textContent=s.by;
+  picked=now;clearTimeout(wait);if(quick)wait=setTimeout(tune,500);else tune()}
+function wake(e){if(!on||e.target.closest('a'))return;tapped=true;if(up&&!live){nudge('');tune(true)}}
+document.addEventListener('click',wake);$('stage').addEventListener('pointerup',wake);
+function start(){on=tapped=true;save();document.body.classList.add('playing');nudge('');follow();tune(true);if(!$('play').offsetParent)$('stop').focus()}
+function hush(){clearTimeout(wait);on=live=false;if(up)yt.stopVideo();else{yt=null;$('tube').textContent=''}document.body.classList.remove('playing');label();if(cur)mark()}
+function stop(){hush();save();$(open?'play':'stats').focus()}
+// YouTube is blocked or unreachable: give its space back, and say so on the card.
+function quiet(){if(up||!on)return;hush();dead='YouTube did not load here';const w=$('song').querySelector('i+i');if(w){w.className='dead';w.textContent=dead}}
 $('stop').onclick=stop;$('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);
 // While the card is out, the stand slides into the space that is left.
-function aside(dt){const[w,h,c]=view,on=open&&w-c>=250?1:0;if(!on&&!pull){if(cam.view&&cam.view.enabled){cam.zoom=1;cam.clearViewOffset()}return}
+function aside(dt){const[w,h,c]=view,on=open&&w-c>=250?1:0,small=h<420&&!(open&&innerWidth<900);if(!on&&!pull&&!small){if(cam.view&&cam.view.enabled){cam.zoom=1;cam.clearViewOffset()}return}
   pull+=(on-pull)*(calm?1:Math.min(1,dt*9));if(Math.abs(on-pull)<.002)pull=on;
-  const s=model.fit[jojo?1:0].s,z=Math.min(1,distance(s,w/h)/distance(s,(w-c)/h));cam.zoom=1+(z-1)*pull;cam.setViewOffset(w,h,c/2*pull,0,w,h)}
+  const s=model.fit[jojo?1:0].s,far=distance(s,w/h),z=Math.min(1,far/distance(s,(w-c)/h)),[up,low]=small?[w<560?50:10,68]:[0,0],tall=h*s.y/2/Math.tan(cam.fov*Math.PI/360)/far;
+  cam.zoom=(1+(z-1)*pull)*Math.min(1,(h-up-low)/tall);cam.setViewOffset(w,h,c/2*pull,(low-up)/2,w,h)}
 
 // ---------- loop ----------
 let last=performance.now(),vel=0;
@@ -287,7 +327,7 @@ async function draw(){const W=184,H=152,rt=new T.WebGLRenderer({alpha:true,antia
     await new Promise(r=>setTimeout(r,8))}
   rt.dispose();rt.forceContextLoss()}
 
-async function load(){fetch('stats.json?v=a815c576').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(cur)card()});
+async function load(){fetch('stats.json?v=a815c576').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(facts===false)quiet();if(cur){card();follow()}});
   const r=await fetch('stands.json?v=648b65e5');if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(),bits=[];let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('msg').textContent=`Loading stands, ${(n/1048576).toFixed(1)} MB`}
