@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>JoJo stand poser</title>
-<meta name="description" content="Spin 46 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Strike their poses, check their stats and play their songs.">
+<meta name="description" content="Spin 46 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Watch their attacks, strike their poses, check their stats and play their songs.">
 <meta name="theme-color" content="#15101c">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<meta property="og:type" content="website"><meta property="og:title" content="JoJo stand poser"><meta property="og:description" content="Spin 46 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Strike their poses, check their stats and play their songs."><meta property="og:url" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/"><meta property="og:image" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="JoJo stand poser"><meta property="og:description" content="Spin 46 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Watch their attacks, strike their poses, check their stats and play their songs."><meta property="og:url" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/"><meta property="og:image" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;600&display=swap">
 <style>
@@ -19,14 +19,38 @@ main::before{content:"";position:absolute;inset:0;background:radial-gradient(cir
 .jojo #sfx{opacity:.16}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
 #stage:active{cursor:grabbing}
-header{position:absolute;top:18px;left:20px;right:20px;pointer-events:none}
-h1{font:400 clamp(28px,5.4vw,52px)/1.05 "Dela Gothic One",Impact,sans-serif;margin:0;max-width:11em;text-wrap:balance}
+#sky,#rays,#lens{position:absolute;inset:0;pointer-events:none;opacity:0}#lens{opacity:1;visibility:hidden}
+/* Speed lines, drawn around whatever the attack is doing. */
+#rays.in{background:repeating-conic-gradient(from var(--a) at 50% 46%,var(--c) 0 .8deg,transparent 1deg 4.3deg,var(--d) 4.5deg 4.9deg,transparent 5.1deg 7.7deg,var(--c) 7.9deg 9.3deg,transparent 9.5deg 13deg);-webkit-mask:radial-gradient(farthest-side at 50% 46%,transparent 34%,#000 96%);mask:radial-gradient(farthest-side at 50% 46%,transparent 34%,#000 96%)}
+#rays.side{background:repeating-linear-gradient(180deg,transparent 0 13px,var(--c) 13px 15px,transparent 15px 37px,var(--d) 37px 41px,transparent 41px 58px) 0 var(--y);-webkit-mask:linear-gradient(90deg,#000,transparent 40% 60%,#000);mask:linear-gradient(90deg,#000,transparent 40% 60%,#000)}
+#rays.down{background:repeating-linear-gradient(90deg,transparent 0 13px,var(--c) 13px 15px,transparent 15px 37px,var(--d) 37px 41px,transparent 41px 58px) var(--y) 0;-webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%)}
+header{position:absolute;top:18px;left:20px;right:20px;pointer-events:none;color:var(--ink)}
+h1{font:400 clamp(28px,5.4vw,52px)/1.05 "Dela Gothic One",Impact,sans-serif;margin:0;width:fit-content;max-width:11em;text-wrap:balance}
 header p{margin:8px 0 0;font-weight:600}
 #ctl{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;padding:0 12px;flex-wrap:wrap}
 button{font:600 16px Rubik,system-ui,sans-serif;color:inherit;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #15101c;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 #ctl button{min-height:46px;min-width:46px;padding:0 16px;background:#fffdf6;color:#15101c;border-radius:4px}
 #ctl button:hover{background:#ffe9a8}
+/* Attacks: a row over the buttons, or a column under the name when there is room at the side. */
+#left{display:contents}
+#moves{position:absolute;left:0;right:0;bottom:68px;display:flex;gap:6px;padding:0 12px;overflow-x:auto;scrollbar-width:none}#moves::-webkit-scrollbar{display:none}
+#moves h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#moves button{flex:none;min-height:44px;padding:0 14px;background:#fffdf6;color:#15101c;border-radius:4px;white-space:nowrap}
+#moves h2+button{margin-left:auto}#moves button:last-child{margin-right:auto}
+#moves button:hover{background:#ffe9a8}#moves button:active{transform:scale(.96)}#moves button[aria-current=true]{background:#15101c;color:#fffdf6}
+.side #left{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:20px;top:18px;left:20px;right:20px;bottom:14px;pointer-events:none}
+.side header{position:static;transform-origin:0 0;transition:transform .25s}.side.hitting header{transform:scale(.58)}.side.hitting header p{visibility:hidden}.side #moves{position:static;min-height:0;flex-direction:column;padding:4px;margin:-4px;overflow:hidden auto;pointer-events:auto}
+.side #moves h2{position:static;width:auto;height:auto;clip-path:none;font:400 17px/1.2 "Dela Gothic One",Impact,sans-serif;color:var(--ink)}
+.side #moves button{margin:0;text-align:left}
+#cap{position:absolute;left:0;right:0;bottom:72px;width:fit-content;max-width:min(600px,100% - 24px);margin:auto;padding:9px 26px 11px;background:#15101c;color:#fffdf6;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);text-align:center;text-wrap:balance;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .16s,transform .22s cubic-bezier(.2,1.4,.4,1),visibility 0s .2s,right .45s cubic-bezier(.2,1,.3,1)}
+#cap.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+#cap b{font:400 20px/1.25 "Dela Gothic One",Impact,sans-serif}#cap i{font:400 15px/1.25 "Dela Gothic One",sans-serif;color:#ffe9a8;margin-left:10px}#cap i:empty{display:none}#cap p{margin:2px 0 0;font-size:15px;line-height:1.35}
+main:not(.side) #cap{top:10px;bottom:auto;transform:translateY(-12px)}main:not(.side) #cap.on{transform:none}.hitting:not(.side) header{visibility:hidden}
+/* A phone on its side: the caption takes the place of the buttons while an attack plays. */
+.side.short #left{gap:8px;top:10px;bottom:66px}.side.short h1{font-size:26px}.side.short header p,.side.short #moves h2{display:none}.side.short.hitting #left{bottom:8px}.side.short.hitting #ctl{visibility:hidden}.side.short #cap{left:var(--col,190px);right:56px;bottom:10px;padding:7px 22px 9px}.side.short #cap p{font-size:14px}.open .side.short #cap{right:calc(var(--card) + 50px)}
+.tiny #moves{display:none}
+.slim #ctl button{padding:0 12px}.slim #prev,.slim #next{display:none}.thin #ctl{gap:5px;padding:0 6px}.thin #ctl button{padding:0 8px;font-size:15px}.low:not(.side) #cap p{display:none}
 #pose{display:flex;background:#fffdf6;border-radius:4px;padding:3px}
 #pose button{min-height:40px;border-radius:3px;background:none}
 #ctl button[aria-pressed=true]{background:#15101c;color:#fffdf6}
@@ -44,7 +68,7 @@ footer{background:#15101c;color:#fffdf6}
 #list button[aria-current=true]{outline:4px solid #fffdf6;outline-offset:-4px}
 #msg{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;text-align:center;padding:20px;pointer-events:none}
 #none{padding:20px 0}
-.open header{right:calc(var(--card) + 20px)}.open #ctl{right:var(--card)}
+.open header,.open .side #left{right:calc(var(--card) + 20px)}.open #ctl,.open #cap,.open #moves{right:var(--card)}
 #ctl{transition:right .45s cubic-bezier(.2,1,.3,1)}
 /* Stats card: an ink sheet pulled in by its own tab, with a cut paper page on it. */
 main{--card:min(100% - 48px,clamp(380px,40vw,440px))}
@@ -92,10 +116,10 @@ main{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 @keyframes grow{from{transform:scale(0) rotate(-90deg)}}
 @keyframes stamp{from{opacity:0;transform:scale(2.6)}}
 @keyframes peek{40%{transform:translateX(-13px)}}
-@media(max-width:899px){.open header,.open #ctl{visibility:hidden}}
+.bare header,.bare #ctl,.bare #moves,.bare #cap{visibility:hidden}
 [hidden]{display:none!important}
 @media(max-height:560px){#song{padding-block:8px 9px}#song i+i{display:none}#list{min-height:0}#list img,#list i{height:48px}#list button{width:80px}}
-@media(max-width:520px){#ctl button{padding:0 12px}#prev,#next{display:none}}
+@media(max-height:480px){footer{display:flex;align-items:center}#bar{flex:0 1 auto;max-width:46%;padding:7px 8px}#bar button{padding:0 11px}#list{flex:1;padding:7px 10px 7px 2px;min-height:0;gap:6px}#list button{width:auto;max-width:150px;min-height:44px;padding:0 12px;justify-content:center}#list img,#list i{display:none}#list span{padding:0;height:auto;max-height:30px}#list button[aria-current=true]{outline-width:3px;outline-offset:-3px}#none{padding:12px 0}}
 #bar a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;color:#d8d2e0;font-weight:600;text-decoration:none}#bar a:hover{color:#ffe9a8}
 #page .src{display:flex;flex-wrap:wrap;gap:0 18px}#q{min-width:138px}
 @media(max-height:420px){#stats{top:max(8px,calc(50% - 54px))}}@media(max-height:311px){#bar{display:none}}
@@ -127,8 +151,12 @@ body{grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr)}main{grid-area
 </style></head><body>
 <main>
 <div id="sfx" aria-hidden="true"><b style="left:5%;top:34%;transform:rotate(-8deg)">ゴ</b><b style="left:17%;top:56%;transform:rotate(6deg) scale(.8)">ゴ</b><b style="right:6%;top:12%;transform:rotate(9deg)">ゴ</b><b style="right:16%;top:44%;transform:rotate(-5deg) scale(.85)">ゴ</b></div>
+<div id="sky"></div><div id="rays"></div>
 <canvas id="stage" tabindex="0" aria-label="3D stand. Drag to spin, pinch or scroll to zoom, arrow keys to turn."></canvas>
-<header><h1 id="name">JoJo stand poser</h1><p id="who">Drag to spin, scroll or pinch to zoom</p></header>
+<div id="lens"></div>
+<div id="left"><header><h1 id="name">JoJo stand poser</h1><p id="who">Drag to spin, scroll or pinch to zoom</p></header>
+<div id="moves" role="group" aria-label="Attacks"></div></div>
+<div id="cap" role="status"><b></b><i lang="ja"></i><p></p></div>
 <div id="msg" role="status">Loading stands</div>
 <div id="ctl"><button id="prev" aria-label="Previous stand">←</button>
 <div id="pose" role="group" aria-label="Pose"><button id="normal" aria-pressed="false">Normal</button><button id="jojo" aria-pressed="true">JoJo pose</button></div>
@@ -142,16 +170,18 @@ body{grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr)}main{grid-area
 <noscript><p style="padding:20px">This page needs JavaScript to show the stands.</p></noscript>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
+<script src="attacks.js?v=0c8c6465"></script>
+<script src="moves.js?v=0fe4f765"></script>
 <script>
 {
-const $=id=>document.getElementById(id),T=window.THREE,root=document.documentElement;
+const $=id=>document.getElementById(id),T=window.THREE,main=document.querySelector('main');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let all=[],cur=null,model=null,part=0,jojo=true,t=1,spin=!calm,thumbs={},facts=null,open=false,song='',state='off',failed='',yt=null,up=false,cue='',phase=-1,runs=0,wait=0,check=0,late=0,pull=0,view=[1,1,0];
+let all=[],cur=null,model=null,part=0,jojo=true,t=1,spin=!calm,thumbs={},facts=null,open=false,song='',state='off',failed='',yt=null,up=false,cue='',phase=-1,runs=0,wait=0,check=0,late=0,pull=0,view=[1,1,0],lift=0,nudge=0,edge=null;
 const light=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>120};
 
 // ---------- scene ----------
 let gl;try{gl=new T.WebGLRenderer({canvas:$('stage'),alpha:true,antialias:true})}catch(e){$('msg').textContent='The 3D part did not load. Reload the page or try another browser.';throw e}
-gl.outputEncoding=T.sRGBEncoding;
+gl.outputEncoding=T.sRGBEncoding;gl.localClippingEnabled=true;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.05,60);
 scene.add(new T.HemisphereLight(0xffffff,0x8a7a98,.78));
 const sun=new T.DirectionalLight(0xffffff,.62);sun.position.set(2.5,4,4);scene.add(sun);
@@ -179,7 +209,7 @@ function build(s){const top=new T.Group(),mat=material(s.mesh.t,s.id==='the-sun'
     for(const f of by[b]){for(let k=f*12;k<f*12+12;k++)p.push(s.mesh.p[k]-v[k%3]);u.push(...s.mesh.u.slice(f*8,f*8+8))}
     B[b].add(new T.Mesh(geometry(p,u),mat))}
   const mats=[mat],extra=s.extra.map(e=>{const m=material(e.t);mats.push(m);const o=new T.Mesh(geometry(e.p,e.u),m);top.add(o);return o});
-  return{top,B,extra,mats,ready:Promise.all(mats.map(m=>m.map.ready))}}
+  return{s,top,B,extra,mats,ready:Promise.all(mats.map(m=>m.map.ready))}}
 const I=new T.Quaternion();
 function setPose(m,k){for(const b of m.B)b.quaternion.copy(I).slerp(b.userData.q,Math.max(0,Math.min(1.12,k)));
   for(const e of m.extra)e.visible=k>.6}
@@ -190,24 +220,28 @@ function drop(m){m.top.traverse(o=>o.geometry&&o.geometry.dispose());m.mats.forE
 let fit={c:new T.Vector3,r:1.4,floor:0};
 function measure(m){setPose(m,1);const a=box(m);setPose(m,0);const b=box(m);
   const f=x=>({c:x.getCenter(new T.Vector3),s:x.getSize(new T.Vector3),floor:x.min.y});return[f(b),f(a)]}
-function place(az,el,d,c){const a=az*Math.PI/180,e=el*Math.PI/180;
-  cam.position.set(c.x-Math.sin(a)*Math.cos(e)*d,c.y+Math.sin(e)*d,c.z+Math.cos(a)*Math.cos(e)*d)}
 function distance(s,asp){const w=Math.hypot(s.x,s.z),h=Math.tan(cam.fov*Math.PI/360);return Math.max(s.y/2/h,w/2/h/asp)*1.42+Math.min(w,1.2)/2}
-function home(){const f=model.fit[jojo?1:0],s=cur;const lift=f.s.y*.02;
-  orb.target.copy(f.c);orb.target.y+=lift;place(jojo?s.az:22,jojo?Math.max(s.el,-6):6,distance(f.s,cam.aspect),orb.target);orb.update()}
+// Where the camera goes for the pose that is on: its place, and what it looks at.
+function seat(){const f=model.fit[jojo?1:0],c=f.c,d=distance(f.s,cam.aspect),a=(jojo?cur.az:22)*Math.PI/180,e=(jojo?Math.max(cur.el,-6):6)*Math.PI/180;
+  return[new T.Vector3(c.x-Math.sin(a)*Math.cos(e)*d,c.y+Math.sin(e)*d,c.z+Math.cos(a)*Math.cos(e)*d),c.clone()]}
+function home(){const[p,c]=seat();cam.position.copy(p);orb.target.copy(c);orb.update()}
+// Attack buttons go in a column at the side when there is room next to the stand, and in a row under it when there is not.
+const bare=()=>open&&(innerWidth<900||view[0]-view[2]<250);
+function shape(){const[w,h,c]=view,free=open&&!bare()?w-c+260:w;main.classList.toggle('bare',bare());main.classList.toggle('side',free>=900||h<420&&w>=560);main.classList.toggle('short',h<420);main.classList.toggle('low',h<360);main.classList.toggle('tiny',h<235);main.classList.toggle('slim',w<=520);main.classList.toggle('thin',w<360)}
 function size(){const m=$('stage').parentElement,w=m.clientWidth,h=m.clientHeight,was=cam.aspect;if(!w||!h)return;
-  view=[w,h,$('pull').offsetWidth];hint();gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  if(model){const s=model.fit[jojo?1:0].s;cam.position.sub(orb.target).multiplyScalar(distance(s,w/h)/distance(s,was)).add(orb.target);orb.update();gl.render(scene,cam)}}
+  view=[w,h,$('pull').offsetWidth];hint();
+  shape();gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  if(model&&fx.on)fx.refit();else if(model){const s=model.fit[jojo?1:0].s;cam.position.sub(orb.target).multiplyScalar(distance(s,w/h)/distance(s,was)).add(orb.target);orb.update();gl.render(scene,cam)}}
 
 // ---------- choosing ----------
-function show(s,push=true){if(!s)return;
+function show(s,push=true){if(!s)return;fx.stop(true);tell();
   if(model){scene.remove(model.top);drop(model)}
   cur=s;model=build(s);model.fit=measure(model);t=jojo?1:0;setPose(model,t);scene.add(model.top);
   document.body.style.setProperty('--bg',s.bg);document.body.style.setProperty('--ink',light(s.bg)?'#15101c':'#fffdf6');
   document.body.style.setProperty('--dot',light(s.bg)?'rgba(0,0,0,.13)':'rgba(255,255,255,.13)');
   $('name').textContent=s.name;$('who').textContent=`Part ${s.part}, ${s.user}`;
   if(push){try{history.replaceState(null,'','#'+s.id)}catch{}}
-  home();mark();card()}
+  home();mark();moves();card()}
 function mark(){for(const b of $('list').querySelectorAll('button')){const on=b.dataset.id===cur.id;b.setAttribute('aria-current',on);
   if(on){const l=$('list'),x=b.offsetLeft-l.offsetLeft-(l.clientWidth-b.offsetWidth)/2;l.scrollTo({left:x,behavior:calm?'auto':'smooth'})}}}
 const shown=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(s=>(!part||s.part===part)&&(!q||(s.name+' '+s.user).toLowerCase().includes(q)))};
@@ -218,12 +252,12 @@ function list(){const a=shown(),l=$('list');l.textContent='';
   if(!a.length){const p=document.createElement('p');p.id='none';p.textContent='No stand matches that search.';l.append(p)}
   if(cur)mark()}
 function step(d){let a=shown();if(!a.length)a=all;const i=a.indexOf(cur);show(a[((i<0?(d>0?-1:0):i)+d+a.length)%a.length])}
-function pose(j){jojo=j;$('jojo').setAttribute('aria-pressed',j);$('normal').setAttribute('aria-pressed',!j);document.body.classList.toggle('jojo',j);
-  if(model&&calm){t=j?1:0;setPose(model,t)}}
+function pose(j){jojo=j;fx.finish();$('jojo').setAttribute('aria-pressed',j);$('normal').setAttribute('aria-pressed',!j);document.body.classList.toggle('jojo',j);
+  if(model&&calm&&!fx.on){t=j?1:0;setPose(model,t)}}
 function turn(on){spin=on;$('spin').setAttribute('aria-pressed',on)}
 
 $('normal').onclick=()=>pose(false);$('jojo').onclick=()=>pose(true);
-$('spin').onclick=()=>turn(!spin);$('reset').onclick=()=>model&&home();
+$('spin').onclick=()=>turn(!spin);$('reset').onclick=()=>{if(model){fx.stop();tell();home()}};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('stage').addEventListener('pointerdown',()=>$('stage').classList.add('held'));$('stage').addEventListener('blur',()=>$('stage').classList.remove('held'));
 $('stage').addEventListener('keydown',e=>{$('stage').classList.remove('held');const k={ArrowLeft:-.2,ArrowRight:.2}[e.key];
@@ -233,6 +267,22 @@ addEventListener('hashchange',()=>{const s=all.find(x=>'#'+x.id===location.hash)
 {const bar=$('bar');for(const[p,n]of[[0,'All'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[6,'Part 6'],[7,'Part 7'],[8,'Part 8'],[9,'Part 9']]){const b=document.createElement('button');
   b.textContent=n;b.setAttribute('aria-pressed',p===0);b.onclick=()=>{part=p;for(const x of bar.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);list()};bar.append(b)}
   const q=document.createElement('input');q.id='q';q.type='search';q.placeholder='Find a stand';q.setAttribute('aria-label','Find a stand or its user');q.oninput=list;const a=document.createElement('a');a.href='credits.html';a.textContent='Credits';bar.append(q,a)}
+
+// ---------- attacks ----------
+const fx=window.Attacks(T,{scene,cam,orb,stage:$('stage'),sky:$('sky'),rays:$('rays'),lens:$('lens'),calm,jojo:()=>jojo,homeView:seat,
+  ink:c=>c?main.style.setProperty('--ink',c):main.style.removeProperty('--ink'),over:()=>tell(),settle:m=>{if(m===model){t=jojo?1:0;vel=0;setPose(model,t)}},
+  edges:()=>{if(edge)return edge;const[up,low]=inset(true),[w,,c]=view,side=main.classList.contains('side');return edge=[side&&!bare()?Math.min(w*.34,Math.max($('moves').offsetWidth,$('name').offsetWidth*.58)+30):8,up+6,(open&&w-c>=250?c:0)+$('stats').offsetWidth-20,low+4]},
+  room:()=>{const[w,h,c]=view,[up,low,z]=inset(true);return[(h-up-low)/h/z,(open&&w-c>=250?w-c:w)/w/z]}});
+function moves(){fx.warm(cur.id);const l=$('moves');l.replaceChildren(el('h2','','Attacks'));l.scrollTo(0,0);
+  for(const mv of fx.list[cur.id]||[]){const b=el('button','',mv.n);b.onclick=()=>{if(!model)return;tell(mv,b);fx.play(model,mv)};l.append(b)}main.style.setProperty('--col',l.offsetWidth+26+'px')}
+// While an attack plays, its button is marked and its name and what it does are written over the stage.
+function tell(mv,b){for(const x of $('moves').querySelectorAll('button'))x.setAttribute('aria-current',x===b);main.classList.toggle('hitting',!!mv);$('cap').classList.toggle('on',!!mv);if(!mv)return;
+  const l=$('moves'),own=b.offsetParent===l;l.scrollTo({left:b.offsetLeft-(own?0:l.offsetLeft)-(l.clientWidth-b.offsetWidth)/2,top:b.offsetTop-(own?0:l.offsetTop)-(l.clientHeight-b.offsetHeight)/2,behavior:calm?'auto':'smooth'});
+  const[n,j,d]=$('cap').children;n.textContent=mv.n;j.textContent=mv.j||'';d.textContent=mv.d}
+// How much of the stage the name and the buttons cover, at the top and at the bottom, and how much smaller that makes the stand.
+function inset(hit){const[w,h]=view,side=main.classList.contains('side');if(bare())return[0,0,1];
+  const f=model.fit[jojo?1:0].s,all=side?h<420?[w<560?50:10,68]:[0,0]:[Math.max(h<300?40:56,Math.min(h*.24,$('who').parentElement.offsetHeight+22)),main.classList.contains('tiny')?68:120],tall=h*f.y/2/Math.tan(cam.fov*Math.PI/360)/distance(f,w/h),z=Math.min(1,(h-all[0]-all[1])/tall);
+  const cap=$('cap').offsetHeight+16;return hit?side?h<420?[8,Math.min(cap+2,h*.4),z]:[14,cap+66,z]:[Math.min(cap+4,h*.35),all[1],z]:[...all,z]}
 
 // ---------- stats card ----------
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -268,7 +318,7 @@ function hint(){const p=$('page'),h=p.querySelector('h3'),on=open&&!!h&&h.getBou
 $('page').addEventListener('scroll',hint,{passive:true});
 $('more').onclick=()=>{const p=$('page');p.focus({preventScroll:true});p.scrollBy({top:p.querySelector('h3').getBoundingClientRect().top-p.getBoundingClientRect().top-p.firstChild.offsetHeight-8,behavior:calm?'auto':'smooth'})};
 function stats(on){if(on===open)return;open=on;if(on&&cur)card('170ms');if(on)ready();
-  $('stats').setAttribute('aria-expanded',on);document.body.classList.toggle('open',on);hint()}
+  $('stats').setAttribute('aria-expanded',on);document.body.classList.toggle('open',on);shape();if(model&&fx.on)fx.refit();hint()}
 $('stats').onclick=()=>stats(!open);$('shut').onclick=()=>{stats(false);$('stats').focus()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open){if($('card').contains(document.activeElement))$('stats').focus();stats(false)}});
 // ---------- songs ----------
@@ -299,21 +349,23 @@ function stop(){const seen=document.activeElement;clearTimeout(check);song='';fa
 // YouTube is blocked or too slow: say so on the card, and start over at the next press.
 function lost(){clearTimeout(late);runs++;up=false;yt=null;$('tube').textContent='';if(!song)return;failed=song;song='';say('fail');mark()}
 $('stop').append(icon(true),el('span','','Stop'));$('stop').onclick=stop;$('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);
-// While the card is out, the stand slides into the space that is left.
-function aside(dt){const[w,h,c]=view,on=open&&w-c>=250?1:0,small=h<420&&!(open&&innerWidth<900);if(!on&&!pull&&!small){if(cam.view&&cam.view.enabled){cam.zoom=1;cam.clearViewOffset()}return}
-  pull+=(on-pull)*(calm?1:Math.min(1,dt*9));if(Math.abs(on-pull)<.002)pull=on;
-  const s=model.fit[jojo?1:0].s,far=distance(s,w/h),z=Math.min(1,far/distance(s,(w-c)/h)),[up,low]=small?[w<560?50:10,68]:[0,0],tall=h*s.y/2/Math.tan(cam.fov*Math.PI/360)/far;
-  cam.zoom=(1+(z-1)*pull)*Math.min(1,(h-up-low)/tall);cam.setViewOffset(w,h,c/2*pull,(low-up)/2,w,h)}
+// The stand moves into the space that the card, the name and the buttons leave.
+function aside(dt){const[w,h,c]=view,on=open&&w-c>=250?1:0,[up,low]=inset(!!fx.on),v=inset()[2],go=(low-up)/2,q=calm||!dt?1:Math.min(1,dt*9);
+  pull+=(on-pull)*q;if(Math.abs(on-pull)<.002)pull=on;lift+=(go-lift)*q;if(Math.abs(go-lift)<.2)lift=go;
+  const n=fx.on&&!on&&main.classList.contains('side')?Math.max(0,Math.min(100,(1360-w)/4.4)):0;nudge+=(n-nudge)*q;if(Math.abs(n-nudge)<.2)nudge=n;  // clear of the list of attacks
+  const s=model.fit[jojo?1:0].s,z=fx.on?1:Math.min(1,distance(s,w/h)/distance(s,(w-c)/h)),zoom=(1+(z-1)*pull)*v;cam.zoom+=(zoom-cam.zoom)*q;cam.setViewOffset(w,h,c/2*pull-nudge,lift,w,h)}
 
 // ---------- loop ----------
-let last=performance.now(),vel=0;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.033,(now-last)/1000);last=now;if(!model)return;
-  const goal=jojo?1:0;
-  if(Math.abs(goal-t)>.0005||Math.abs(vel)>.0005){vel+=((goal-t)*170-vel*17)*dt;t+=vel*dt;if(Math.abs(goal-t)<.001&&Math.abs(vel)<.01){t=goal;vel=0}setPose(model,t)}
+let last=performance.now(),vel=0,low=null;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.04,(now-last)/1000);last=now;if(!model)return;
+  edge=null;const goal=jojo?1:0,busy=fx.update(dt);
+  if(!busy&&Math.abs(goal-t)>.0005||!busy&&Math.abs(vel)>.0005){vel+=((goal-t)*170-vel*17)*dt;t+=vel*dt;if(Math.abs(goal-t)<.001&&Math.abs(vel)<.01){t=goal;vel=0}setPose(model,t)}
   const k=Math.max(0,Math.min(1,t)),[a,b]=model.fit,fl=a.floor+(b.floor-a.floor)*k,r=Math.max(a.s.x,b.s.x)*.42;
-  blob.position.set(b.c.x*k,fl-.03,b.c.z*k);blob.scale.set(r,Math.min(r,.7),1);
-  orb.target.y+=((a.c.y+(b.c.y-a.c.y)*k)-orb.target.y)*Math.min(1,dt*6);
-  aside(dt);orb.autoRotate=spin;orb.update();gl.render(scene,cam)}
+  const p=model.top.position,z=model.top.scale.x*Math.max(.35,1-Math.max(0,p.y)*.35);blob.visible=model.top.visible&&p.y>-.8;
+  const to=fx.floor??fl;low=busy&&low!=null?low+(to-low)*Math.min(1,dt*12):to;blob.position.set(b.c.x*k+p.x,low-.03,b.c.z*k+p.z);blob.scale.set(r*z,Math.min(r,.7)*z,1);
+  if(!busy&&!fx.steering){const q=Math.min(1,dt*6),d=a.c.clone().lerp(b.c,k).sub(orb.target).multiplyScalar(q);orb.target.add(d);cam.position.x+=d.x;cam.position.z+=d.z}
+  aside(dt);orb.autoRotate=spin&&!busy&&!fx.steering;orb.update();
+  const w=fx.wobble();if(w)cam.position.add(w);gl.render(scene,cam);if(w)cam.position.sub(w)}
 
 // Thumbnails are drawn once from the same models.
 async function draw(){const W=184,H=152,rt=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});rt.outputEncoding=T.sRGBEncoding;rt.setSize(W,H,false);
@@ -328,7 +380,7 @@ async function draw(){const W=184,H=152,rt=new T.WebGLRenderer({alpha:true,antia
   rt.dispose();rt.forceContextLoss()}
 
 async function load(){fetch('stats.json?v=b1032aa0').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(cur)card()});
-  const r=await fetch('stands.json?v=fb123fa9');if(!r.ok)throw Error(r.status);
+  const r=await fetch('stands.json?v=a01f3912');if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(),bits=[];let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('msg').textContent=`Loading stands, ${(n/1048576).toFixed(1)} MB`}
   all=JSON.parse(await new Blob(bits).text());$('msg').hidden=true;
