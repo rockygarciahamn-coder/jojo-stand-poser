@@ -11,8 +11,8 @@
 :root{color-scheme:light;--bg:#f2b632;--ink:#15101c;--dot:rgba(0,0,0,.13)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;transition:background-color .35s}
-main{position:relative;overflow:hidden;overflow:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;position:relative;display:grid;grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr);overflow:hidden;transition:background-color .35s}
+main{--note:0px;--rise:0px;grid-area:main;position:relative;overflow:hidden;overflow:clip}
 main::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--dot) 28%,transparent 30%) 0 0/16px 16px;-webkit-mask:linear-gradient(200deg,#000,transparent 62%);mask:linear-gradient(200deg,#000,transparent 62%)}
 #sfx{position:absolute;inset:0;font:clamp(56px,13vw,170px)/1 "Dela Gothic One",sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}
 #sfx b{position:absolute;font-weight:400;color:var(--ink)}
@@ -24,38 +24,38 @@ main::before{content:"";position:absolute;inset:0;background:radial-gradient(cir
 #rays.in{background:repeating-conic-gradient(from var(--a) at 50% 46%,var(--c) 0 .8deg,transparent 1deg 4.3deg,var(--d) 4.5deg 4.9deg,transparent 5.1deg 7.7deg,var(--c) 7.9deg 9.3deg,transparent 9.5deg 13deg);-webkit-mask:radial-gradient(farthest-side at 50% 46%,transparent 34%,#000 96%);mask:radial-gradient(farthest-side at 50% 46%,transparent 34%,#000 96%)}
 #rays.side{background:repeating-linear-gradient(180deg,transparent 0 13px,var(--c) 13px 15px,transparent 15px 37px,var(--d) 37px 41px,transparent 41px 58px) 0 var(--y);-webkit-mask:linear-gradient(90deg,#000,transparent 40% 60%,#000);mask:linear-gradient(90deg,#000,transparent 40% 60%,#000)}
 #rays.down{background:repeating-linear-gradient(90deg,transparent 0 13px,var(--c) 13px 15px,transparent 15px 37px,var(--d) 37px 41px,transparent 41px 58px) var(--y) 0;-webkit-mask:linear-gradient(180deg,#000,transparent 85%);mask:linear-gradient(180deg,#000,transparent 85%)}
-header{position:absolute;top:18px;left:20px;right:20px;pointer-events:none;color:var(--ink)}
+header{position:absolute;top:18px;left:20px;right:calc(var(--note) + 20px);pointer-events:none;color:var(--ink)}
 h1{font:400 clamp(28px,5.4vw,52px)/1.05 "Dela Gothic One",Impact,sans-serif;margin:0;width:fit-content;max-width:11em;text-wrap:balance}
 header p{margin:8px 0 0;font-weight:600}
-#ctl{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;padding:0 12px;flex-wrap:wrap}
+#ctl{position:absolute;left:0;right:var(--note);bottom:14px;display:flex;justify-content:center;gap:8px;padding:0 12px;flex-wrap:wrap}
 button{font:600 16px Rubik,system-ui,sans-serif;color:inherit;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #15101c;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 #ctl button{min-height:46px;min-width:46px;padding:0 16px;background:#fffdf6;color:#15101c;border-radius:4px}
 #ctl button:hover{background:#ffe9a8}
 /* Attacks: a row over the buttons, or a column under the name when there is room at the side. */
 #left{display:contents}
-#moves{position:absolute;left:0;right:0;bottom:68px;display:flex;gap:6px;padding:0 12px;overflow-x:auto;scrollbar-width:none}#moves::-webkit-scrollbar{display:none}
+#moves{position:absolute;left:0;right:var(--note);bottom:68px;display:flex;gap:6px;padding:0 12px;overflow-x:auto;scrollbar-width:none;transition:bottom .35s cubic-bezier(.2,1,.3,1)}#moves::-webkit-scrollbar{display:none}
 #moves h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #moves button{flex:none;min-height:44px;padding:0 14px;background:#fffdf6;color:#15101c;border-radius:4px;white-space:nowrap}
 #moves h2+button{margin-left:auto}#moves button:last-child{margin-right:auto}
 #moves button:hover{background:#ffe9a8}#moves button:active{transform:scale(.96)}#moves button[aria-current=true]{background:#15101c;color:#fffdf6}
-.side #left{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:20px;top:18px;left:20px;right:20px;bottom:14px;pointer-events:none}
+.side #left{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:20px;top:18px;left:20px;right:calc(var(--note) + 20px);bottom:14px;pointer-events:none}
 .side header{position:static;transform-origin:0 0;transition:transform .25s}.side.hitting header{transform:scale(.58)}.side.hitting header p{visibility:hidden}.side #moves{position:static;min-height:0;flex-direction:column;padding:4px;margin:-4px;overflow:hidden auto;pointer-events:auto}
 .side #moves h2{position:static;width:auto;height:auto;clip-path:none;font:400 17px/1.2 "Dela Gothic One",Impact,sans-serif;color:var(--ink)}
 .side #moves button{margin:0;text-align:left}
-#cap{position:absolute;left:0;right:0;bottom:72px;width:fit-content;max-width:min(600px,100% - 24px);margin:auto;padding:9px 26px 11px;background:#15101c;color:#fffdf6;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);text-align:center;text-wrap:balance;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .16s,transform .22s cubic-bezier(.2,1.4,.4,1),visibility 0s .2s,right .45s cubic-bezier(.2,1,.3,1)}
+#cap{position:absolute;left:0;right:var(--note);bottom:72px;width:fit-content;max-width:min(600px,100% - 24px);margin:auto;padding:9px 26px 11px;background:#15101c;color:#fffdf6;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);text-align:center;text-wrap:balance;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .16s,transform .22s cubic-bezier(.2,1.4,.4,1),visibility 0s .2s,right .45s cubic-bezier(.2,1,.3,1)}
 #cap.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
-#cap b{font:400 20px/1.25 "Dela Gothic One",Impact,sans-serif}#cap i{font:400 15px/1.25 "Dela Gothic One",sans-serif;color:#ffe9a8;margin-left:10px}#cap i:empty{display:none}#cap p{margin:2px 0 0;font-size:15px;line-height:1.35}
+#cap b{margin:0 5px;font:400 20px/1.25 "Dela Gothic One",Impact,sans-serif}#cap i{display:inline-block;margin:0 5px;font:400 15px/1.25 "Dela Gothic One",sans-serif;color:#ffe9a8}#cap i:empty{display:none}#cap p:empty{display:none}#cap p{margin:2px 0 0;font-size:15px;line-height:1.35}
 main:not(.side) #cap{top:10px;bottom:auto;transform:translateY(-12px)}main:not(.side) #cap.on{transform:none}.hitting:not(.side) header{visibility:hidden}
 /* A phone on its side: the caption takes the place of the buttons while an attack plays. */
-.side.short #left{gap:8px;top:10px;bottom:66px}.side.short h1{font-size:26px}.side.short header p,.side.short #moves h2{display:none}.side.short.hitting #left{bottom:8px}.side.short.hitting #ctl{visibility:hidden}.side.short #cap{left:var(--col,190px);right:56px;bottom:10px;padding:7px 22px 9px}.side.short #cap p{font-size:14px}.open .side.short #cap{right:calc(var(--card) + 50px)}
+.side.short #left{gap:8px;top:10px;bottom:66px}.side.short h1{font-size:26px}.side.short header p,.side.short #moves h2{display:none}.side.short.hitting #left{bottom:8px}.side.short.hitting #ctl{visibility:hidden}.side.short #cap{left:var(--col,190px);right:max(56px,var(--note));bottom:10px;padding:7px 22px 9px}.side.short #cap p{font-size:14px}.open .side.short #cap{right:calc(var(--card) + 50px)}
 .tiny #moves{display:none}
-.mid #ctl{gap:6px}.mid #ctl button{padding:0 12px}.slim #ctl{padding:0 6px;flex-wrap:nowrap}.slim #ctl button{padding:0 clamp(5px,(100vw - 310px)*.1,12px);font-size:clamp(12px,4.4vw,16px)}.slim #prev,.slim #next{display:none}.thin #ctl{gap:4px;padding:0 4px}.thin #ctl button{min-width:0}.low:not(.side) #cap p{display:none}
+.mid #ctl{gap:6px}.mid #ctl button{padding:0 12px}.slim #ctl{padding:0 6px;flex-wrap:nowrap}.slim #ctl button{padding:0 clamp(5px,(var(--free,100vw) - 310px)*.1,12px);font-size:clamp(12px,var(--free,100vw)*.044,16px)}.slim #prev,.slim #next{display:none}.thin #ctl{gap:4px;padding:0 4px}.thin #ctl button{min-width:0}.low:not(.side) #cap p{display:none}
 #pose{display:flex;background:#fffdf6;border-radius:4px;padding:3px}
 #pose button{min-height:40px;border-radius:3px;background:none}
 #ctl button[aria-pressed=true]{background:#15101c;color:#fffdf6}
 #shade span+span,.mid #shade span{display:none}.mid #shade span+span{display:inline}
-footer{background:#15101c;color:#fffdf6}
+footer{grid-area:foot;background:#15101c;color:#fffdf6}
 #bar{display:flex;gap:6px;align-items:center;padding:10px 14px 4px;overflow-x:auto}
 #bar button{flex:none;min-height:44px;padding:0 14px;background:none;border-radius:4px;color:#d8d2e0}
 #bar button[aria-pressed=true]{background:#fffdf6;color:#15101c}
@@ -72,8 +72,8 @@ footer{background:#15101c;color:#fffdf6}
 .open header,.open .side #left{right:calc(var(--card) + 20px)}.open #ctl,.open #cap,.open #moves{right:var(--card)}
 #ctl{transition:right .45s cubic-bezier(.2,1,.3,1)}
 /* Stats card: an ink sheet pulled in by its own tab, with a cut paper page on it. */
-main{--card:min(100% - 48px,clamp(380px,40vw,440px))}
-#pull{position:absolute;top:0;bottom:0;right:0;width:var(--card);transform:translateX(100%);transition:transform .26s cubic-bezier(.5,0,.8,.5)}
+body{--card:min(100% - 48px,clamp(380px,40vw,440px))}
+#pull{position:absolute;z-index:3;top:0;bottom:0;right:0;width:var(--card);transform:translateX(100%);transition:transform .26s cubic-bezier(.5,0,.8,.5)}
 .open #pull{transform:none;transition:transform .55s cubic-bezier(.2,1.35,.35,1)}
 #stats{position:absolute;right:calc(100% - 24px);top:clamp(88px,30%,210px);min-height:108px;padding:14px 37px 14px 13px;writing-mode:vertical-rl;font:400 19px/1 "Dela Gothic One",Impact,sans-serif;background:#15101c;color:#fffdf6;border-radius:6px 0 0 6px;transition:transform .15s}
 #stats:hover{transform:translateX(-7px)}
@@ -81,6 +81,7 @@ main{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 #card{position:absolute;inset:0;display:flex;flex-direction:column;background:#15101c;visibility:hidden;transition:visibility 0s .26s}
 .open #card{visibility:visible;transition-delay:0s}
 #sheet{position:relative;flex:1;min-height:0}
+#sheet::before{content:"";position:absolute;z-index:3;inset:0;background:#15101c;opacity:0;pointer-events:none;transition:opacity .25s}.dim #sheet::before{opacity:.8}
 #sheet::after,#song::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% - 2px);width:72px;background:#fffdf6}
 #page{height:100%;overflow-y:auto;overscroll-behavior:contain;background:#fffdf6;color:#15101c;padding:0 20px 30px 38px;clip-path:polygon(22px 0,100% 0,100% calc(100% - 12px),6px 100%)}
 #page h2{font:400 27px/1.1 "Dela Gothic One",Impact,sans-serif;margin:0 0 6px;text-wrap:balance}
@@ -117,6 +118,23 @@ main{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 @keyframes grow{from{transform:scale(0) rotate(-90deg)}}
 @keyframes stamp{from{opacity:0;transform:scale(2.6)}}
 @keyframes peek{40%{transform:translateX(-13px)}}
+/* What an attack does and what happened with it. This card comes in from the side and stays until it is pushed away. */
+#wing{position:absolute;inset:0;grid-area:main/main/foot/main;overflow:hidden;overflow:clip;pointer-events:none}#wing.side,#wing.over{grid-area:main}#wing.side.short{grid-area:main/main/foot/main;z-index:4}#wing.over{z-index:4}#wing.none{display:none}
+#note{position:absolute;left:0;right:0;bottom:0;max-height:50%;display:flex;flex-direction:column;padding:0 4px 4px;background:#15101c;color:#15101c;clip-path:polygon(0 9px,100% 0,100% 100%,0 100%);pointer-events:auto;cursor:grab;-webkit-user-select:none;user-select:none}
+#note:active{cursor:grabbing}#note,#note *{touch-action:pan-y}
+.side>#note,.over>#note{left:auto;top:18px;right:62px;bottom:auto;width:clamp(264px,27vw,340px);max-height:calc(100% - 36px);clip-path:polygon(0 0,100% 7px,calc(100% - 7px) 100%,5px calc(100% - 6px))}
+.over>#note{right:18px;width:calc(var(--card) - 62px);max-height:calc(100% - 118px)}.side.short>#note{top:8px;right:8px;width:clamp(236px,30%,270px);max-height:calc(100% - 16px)}
+.side.short.roomy>#note{right:62px}
+#tag{flex:none;display:flex;align-items:center;gap:6px;padding:13px 2px 8px 12px;color:#fffdf6}#tag div{flex:1}
+#tag h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin:0;font:400 19px/1.2 "Dela Gothic One",Impact,sans-serif;text-wrap:balance}#tag h2 i{font-size:13px;font-style:normal;color:#ffe9a8}#tag h2 i:empty{display:none}#tag p{margin:3px 0 0;font-size:14px;line-height:1.3;color:#d8d2e0}
+#away{flex:none;align-self:flex-start;width:44px;height:44px;margin:-4px 0;border-radius:4px;background:none;color:#fffdf6;font-size:26px;line-height:1}#away:hover{background:#4b4256}#away:focus-visible{outline-color:#fffdf6;outline-offset:-4px;box-shadow:none}
+#tale{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:11px 26px;align-content:start;padding:13px 13px 0;background:#fffdf6;font-size:15px;line-height:1.42}#tale::after{content:"";grid-column:1/-1;position:sticky;bottom:0;height:24px;margin-top:-11px;background:linear-gradient(#fffdf600,#fffdf6 80%);pointer-events:none}#tale:focus-visible{outline-offset:-5px;box-shadow:none}
+#tale p{margin:0}#tale h3{display:table;margin:0 0 4px -3px;padding:2px 10px 3px 9px;background:var(--bg);color:var(--ink);font:400 13px/1.3 "Dela Gothic One",Impact,sans-serif;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.snug #tale{gap:9px 26px}.snug #tale::after{margin-top:-9px}.snug #tale h3{display:inline-block;margin:0 7px 0 -3px}.snug #tale p{display:inline}.side.short #tag{padding:9px 2px 6px 10px}.side.short #tag h2{font-size:17px}.side.short #tag p span,.side.short #tag i{display:none}.side.short #tale{padding:10px 10px 0;font-size:14px}
+.two #tale{grid-template-columns:1fr 1fr}.low:not(.two) #tag p{display:none}
+/* On a phone the card says the name already, so the caption makes room for the attack. */
+.mute.hitting #cap{clip-path:inset(50%)}
+.solo #ctl,.risen #ctl,.squat header,.flat #stats{visibility:hidden}.risen #stats{top:max(8px,min(clamp(88px,30%,210px),100% - var(--rise) - 176px))}.risen #moves{bottom:calc(var(--rise) + 8px)}.solo #moves{bottom:14px}
 .bare header,.bare #ctl,.bare #moves,.bare #cap{visibility:hidden}
 [hidden]{display:none!important}
 @media(max-height:560px){#song{padding-block:8px 9px}#song i+i{display:none}#list{min-height:0}#list img,#list i{height:48px}#list button{width:80px}}
@@ -126,7 +144,6 @@ main{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 @media(max-height:420px){#stats{top:max(8px,calc(50% - 54px))}}@media(max-height:311px){#bar{display:none}}
 #stage.held:focus-visible{outline:none;box-shadow:none}
 /* Songs: a video opens when someone presses Play on a card. YouTube wants its player on screen and at least 200 by 200, so it stays that small and grows while the card is open. */
-body{grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr)}main{grid-area:main}footer{grid-area:foot}
 .playing{grid-template:"main main" minmax(0,1fr) "now now" auto "foot tube" auto/minmax(0,1fr) 200px}
 .open.playing{grid-template:"main main" minmax(0,1fr) "foot tube" auto/minmax(0,1fr) clamp(380px,40vw,440px)}
 #now{grid-area:now;display:none;gap:10px;align-items:center;justify-content:space-between;padding:9px 14px 5px 18px;background:#15101c;color:#fffdf6}.playing:not(.open) #now{display:flex}.playing #bar{gap:0}
@@ -135,9 +152,12 @@ body{grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr)}main{grid-area
 #now .go{display:none;padding:0;font-size:20px;line-height:1}#stop,#halt{display:flex;align-items:center;justify-content:center;gap:9px}#stop svg,#halt svg{flex:none;width:14px;height:16px}
 #halt{min-width:54px;min-height:54px;padding:0}#song .do{flex:none;display:flex;gap:6px}#song i.say{display:block;color:#ffe9a8;font-weight:600}#song i a{color:inherit}
 #tube{grid-area:tube;display:none;align-content:center;min-height:200px;background:#15101c}.playing #tube{display:grid}#tube iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0;background:#000}
+/* The attack card stays clear of the video and of the bar with the song's name. */
+.playing #wing.low{grid-area:main}
 .open.playing #tube{animation:open .35s cubic-bezier(.2,1,.3,1)}@keyframes open{from{transform:translateY(28px)}}
 .tapme #tube iframe{outline:6px solid #ffe9a8;outline-offset:-1px;animation:blink 1s steps(2,jump-none) infinite}@keyframes blink{to{outline-color:#15101c}}
 @media(max-width:699px),(max-height:560px){
+.playing #wing.low{grid-area:main/main/foot/main}
 .playing{grid-template:"main main" minmax(0,1fr) "foot foot" auto "tube now" auto/200px minmax(0,1fr)}.open.playing{grid-template:"main" minmax(0,1fr) "tube" auto/minmax(0,1fr)}
 .playing #who,.playing #prev,.playing #next,.open.playing footer{display:none}.playing h1{font-size:28px}.open.playing #song i+i:not(.say){display:none}.open.playing #song{padding-block:8px}
 .playing #bar{padding:6px 10px 0}.playing #list{min-height:0;padding:6px 10px 10px}.playing #list img,.playing #list i{height:48px}.playing #list button{width:80px}
@@ -147,7 +167,7 @@ body{grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr)}main{grid-area
 .playing{grid-template:"main tube" minmax(0,1fr) "foot now" auto/minmax(0,1fr) clamp(200px,36vw,240px)}.open.playing{grid-template:"main tube" minmax(0,1fr)/minmax(0,1fr) min(356px,44vw)}
 #now{flex-direction:row;align-items:center;padding:6px 8px 8px 14px}#now p{font-size:14px}#now em:not(:empty){margin:2px 0 0}#stop{flex:none}#stop span{display:none}}
 @media(max-width:559px) and (max-height:519px),(min-width:560px) and (max-height:311px){.playing footer,.playing #stop span{display:none}.playing #now .go{display:block}}
-@media(min-width:560px) and (max-height:311px){.playing{grid-template:"main tube" minmax(0,1fr) "now tube" auto/minmax(0,1fr) 200px}}
+@media(min-width:560px) and (max-height:311px){.playing #wing:not(.none){grid-area:main}.playing{grid-template:"main tube" minmax(0,1fr) "now tube" auto/minmax(0,1fr) 200px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style></head><body>
 <main>
@@ -165,6 +185,7 @@ body{grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr)}main{grid-area
 <div id="pull"><button id="stats" aria-expanded="false" aria-controls="card">Stats</button>
 <aside id="card" aria-label="Stand stats"><div id="sheet"><button id="shut" aria-label="Close stats">×</button><div id="page" tabindex="0" role="group" aria-label="Stats and powers"></div><button id="more"></button></div><div id="song"></div></aside></div>
 </main>
+<div id="wing" class="none"><aside id="note" aria-labelledby="move" hidden><div id="tag"><div><h2 id="move"></h2><p></p></div><button id="away" aria-label="Close">×</button></div><div id="tale" tabindex="0" role="group" aria-labelledby="move"></div></aside></div>
 <section id="now" aria-label="Song"><p role="status"><b></b><span></span><em></em></p><div><button class="go" id="back" aria-label="Previous stand">←</button><button id="stop" aria-label="Stop the song"></button><button class="go" id="fwd" aria-label="Next stand">→</button></div></section>
 <footer><div id="bar"></div><div id="list"></div></footer>
 <div id="tube"></div>
@@ -180,6 +201,7 @@ body{grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr)}main{grid-area
 const $=id=>document.getElementById(id),T=window.THREE,main=document.querySelector('main');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let all=[],cur=null,model=null,part=0,jojo=true,t=1,spin=!calm,thumbs={},facts=null,open=false,song='',state='off',failed='',yt=null,up=false,cue='',phase=-1,runs=0,wait=0,check=0,late=0,pull=0,view=[1,1,0],lift=0,nudge=0,edge=null;
+let lore=null,told=null,later=null,under=false,gap=[0,0,0],give=0,grab=null;
 const light=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>120};
 
 // ---------- scene ----------
@@ -234,14 +256,14 @@ function seat(){const f=model.fit[jojo?1:0],c=f.c,d=distance(f.s,cam.aspect),a=(
 function home(){const[p,c]=seat();cam.position.copy(p);orb.target.copy(c);orb.update()}
 // Attack buttons go in a column at the side when there is room next to the stand, and in a row under it when there is not.
 const bare=()=>open&&(innerWidth<900||view[0]-view[2]<250);
-function shape(){const[w,h,c]=view,free=open&&!bare()?w-c+260:w;main.classList.toggle('bare',bare());main.classList.toggle('side',free>=900||h<420&&w>=560);main.classList.toggle('short',h<420);main.classList.toggle('low',h<360);main.classList.toggle('tiny',h<235);const f=open&&!bare()?w-c:w;main.classList.toggle('mid',f<=690);main.classList.toggle('slim',f<=580);main.classList.toggle('thin',w<360)}
+function shape(){const[w,h,c]=view,free=open&&!bare()?w-c+260:w;main.classList.toggle('bare',bare());main.classList.toggle('side',free>=900||h<420&&w>=560);main.classList.toggle('short',h<420);main.classList.toggle('low',h<360);main.classList.toggle('tiny',h<235);cover();const f=open&&!bare()?w-c:w-gap[0];main.classList.toggle('mid',f<=690);main.classList.toggle('slim',f<=580);main.classList.toggle('thin',f<360);main.style.setProperty('--free',f+'px')}
 function size(){const m=$('stage').parentElement,w=m.clientWidth,h=m.clientHeight,was=cam.aspect;if(!w||!h)return;
   view=[w,h,$('pull').offsetWidth];hint();
   shape();gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   if(model&&fx.on)fx.refit();else if(model){const s=model.fit[jojo?1:0].s;cam.position.sub(orb.target).multiplyScalar(distance(s,w/h)/distance(s,was)).add(orb.target);orb.update();gl.render(scene,cam)}}
 
 // ---------- choosing ----------
-function show(s,push=true){if(!s)return;fx.stop(true);tell();
+function show(s,push=true){if(!s)return;fx.stop(true);about();tell();
   if(model){scene.remove(model.top);drop(model)}
   cur=s;model=build(s);model.fit=measure(model);t=jojo?1:0;setPose(model,t);scene.add(model.top);
   ink.dress(s.bg);document.body.style.setProperty('--bg',s.bg);document.body.style.setProperty('--ink',light(s.bg)?'#15101c':'#fffdf6');
@@ -286,18 +308,49 @@ function guest(name){const s=all.find(x=>x.id===name);if(!s)return null;
   a.forEach((o,i)=>{b[i].ink=o.ink;b[i].customDepthMaterial=o.customDepthMaterial});top.add(c);return top}
 const fx=window.Attacks(T,{guest,scene,cam,orb,pen:ink,stage:$('stage'),sky:$('sky'),rays:$('rays'),lens:$('lens'),calm,jojo:()=>jojo,homeView:seat,
   ink:c=>c?main.style.setProperty('--ink',c):main.style.removeProperty('--ink'),over:()=>tell(),settle:m=>{if(m===model){t=jojo?1:0;vel=0;setPose(model,t)}},
-  edges:()=>{if(edge)return edge;const[up,low]=inset(true),[w,,c]=view,side=main.classList.contains('side');return edge=[side&&!bare()?Math.min(w*.34,Math.max($('moves').offsetWidth,$('name').offsetWidth*.58)+30):8,up+6,(open&&w-c>=250?c:0)+$('stats').offsetWidth-20,low+4]},
-  room:()=>{const[w,h,c]=view,[up,low,z]=inset(true);return[(h-up-low)/h/z,(open&&w-c>=250?w-c:w)/w/z]}});
+  edges:()=>{if(edge)return edge;const[up,low]=inset(true),[w,,c]=view,side=main.classList.contains('side');return edge=[side&&!bare()?Math.min(w*.34,Math.max($('moves').offsetWidth,$('name').offsetWidth*.58)+30):8,up+6,gap[0]||(open&&w-c>=250?c:0)+$('stats').offsetWidth-20,low+4]},
+  room:()=>{const[w,h,c]=view,[up,low,z]=inset(true);return[(h-up-low)/h/z,(open&&w-c>=250?w-c:w-gap[0]-gap[2])/w/z]}});
 function moves(){fx.warm(cur.id);const l=$('moves');l.replaceChildren(el('h2','','Attacks'));l.scrollTo(0,0);
-  for(const mv of fx.list[cur.id]||[]){const b=el('button','',mv.n);b.onclick=()=>{if(!model)return;tell(mv,b);fx.play(model,mv)};l.append(b)}main.style.setProperty('--col',l.offsetWidth+26+'px')}
+  for(const mv of fx.list[cur.id]||[]){const b=el('button','',mv.n);b.onclick=()=>{if(!model)return;about(mv,b);tell(mv,b);fx.play(model,mv)};l.append(b)}main.style.setProperty('--col',l.offsetWidth+26+'px')}
 // While an attack plays, its button is marked and its name and what it does are written over the stage.
-function tell(mv,b){for(const x of $('moves').querySelectorAll('button'))x.setAttribute('aria-current',x===b);main.classList.toggle('hitting',!!mv);$('cap').classList.toggle('on',!!mv);if(!mv)return;
+function tell(mv,b){for(const x of $('moves').querySelectorAll('button'))x.setAttribute('aria-current',x===b);main.classList.toggle('hitting',!!mv);$('cap').classList.toggle('on',!!mv);if(!mv){if(later&&lore)about(...later,true);return}
   const l=$('moves'),own=b.offsetParent===l;l.scrollTo({left:b.offsetLeft-(own?0:l.offsetLeft)-(l.clientWidth-b.offsetWidth)/2,top:b.offsetTop-(own?0:l.offsetTop)-(l.clientHeight-b.offsetHeight)/2,behavior:calm?'auto':'smooth'});
-  const[n,j,d]=$('cap').children;n.textContent=mv.n;j.textContent=mv.j||'';d.textContent=mv.d}
+  const[n,j,d]=$('cap').children;n.textContent=mv.n;j.textContent=mv.j||'';d.textContent=told?'':mv.d}
 // How much of the stage the name and the buttons cover, at the top and at the bottom, and how much smaller that makes the stand.
-function inset(hit){const[w,h]=view,side=main.classList.contains('side');if(bare())return[0,0,1];
-  const f=model.fit[jojo?1:0].s,all=side?h<420?[w<560?50:10,68]:[0,0]:[Math.max(h<300?40:56,Math.min(h*.24,$('who').parentElement.offsetHeight+22)),main.classList.contains('tiny')?68:120],tall=h*f.y/2/Math.tan(cam.fov*Math.PI/360)/distance(f,w/h),z=Math.min(1,(h-all[0]-all[1])/tall);
-  const cap=$('cap').offsetHeight+16;return hit?side?h<420?[8,Math.min(cap+2,h*.4),z]:[14,cap+66,z]:[Math.min(cap+4,h*.35),all[1],z]:[...all,z]}
+function inset(hit){const[w,h]=view,m=main.classList,side=m.contains('side');if(bare())return[0,0,1];
+  const f=model.fit[jojo?1:0].s,all=side?h<420?[w<560?50:10,68]:[0,0]:[m.contains('squat')?8:Math.max(h<300?40:56,Math.min(h*.24,$('who').parentElement.offsetHeight+22)),m.contains('tiny')||m.contains('solo')?68:gap[1]?gap[1]+60:120],tall=h*f.y/2/Math.tan(cam.fov*Math.PI/360)/distance(f,w/h),z=Math.min(1,(h-all[0]-all[1])/tall);
+  const cap=$('cap').offsetHeight+16;return hit?side?h<420?[8,Math.min(cap+2,h*.4),z]:[14,cap+66,z]:[m.contains('mute')?8:Math.min(cap+4,h*.35),all[1],z]:[...all,z]}
+
+// ---------- about an attack ----------
+const wing=$('wing'),note=$('note'),FAR='calc(100% + 80px)',SPRING='cubic-bezier(.2,1.3,.35,1)';
+// The card sits at the side, over the list of stands when there is no room there, or on top of the stats when those are open. This finds how much of the stage it covers: from the right, and from the bottom.
+function cover(){const[w,h]=view,side=main.classList.contains('side'),lane=side||open||w>=480&&h<330;edge=null;wing.className=bare()?'none':open&&!under?'over':lane?'side':'low';if(lane&&!open)wing.classList.toggle('short',main.classList.contains('short'));wing.classList.toggle('two',!lane&&wing.offsetWidth>=600);wing.classList.toggle('roomy',w>=900);wing.classList.toggle('snug',!lane||h<560);note.inert=under;
+  const x=main.offsetLeft+main.offsetWidth-wing.offsetLeft-note.offsetLeft,y=main.offsetTop+main.offsetHeight-wing.offsetTop-note.offsetTop;
+  gap=!told||open?[0,0,0]:lane?[x+12,0,side?$('moves').offsetWidth+26:0]:[0,y>10?y:0,0];const left=h-gap[1]-60;main.classList.toggle('dim',!!told&&open&&!under);main.classList.toggle('risen',gap[1]>0);main.classList.toggle('mute',!!told&&!open&&!side&&h<600);main.classList.toggle('squat',gap[1]>0&&left<190||gap[0]>0&&!side);main.classList.toggle('solo',gap[0]>0&&w-gap[0]<310);main.classList.toggle('flat',gap[1]>0&&left<124);main.style.setProperty('--note',gap[0]+'px');main.style.setProperty('--rise',gap[1]+'px')}
+function slide(a,b,ms,ease,end){for(const x of note.getAnimations())x.cancel();const go=!calm&&note.animate([{transform:`translateX(${a})`},{transform:`translateX(${b})`}],{duration:ms,easing:ease,fill:end?'forwards':'none'});if(go)go.onfinish=end||null;else if(end)end()}
+function about(mv,b,now){later=null;if(!mv){if(told)away();return}
+  if(!lore){if(lore===null)later=[mv,b];return}
+  const L=lore[cur.id],e=L&&L.m[mv.n];if(!e){if(told)away();return}
+  const again=!!told,dog=cur.id==='iggy',t=$('tale');told=[mv,b];under=false;note.hidden=false;
+  $('move').replaceChildren(el('span','',mv.n),el('i','',mv.j||''));$('move').lastChild.lang='ja';$('tag').querySelector('p').replaceChildren(...cur.name===cur.user?[]:[el('span','',cur.name+', '),cur.user]);
+  t.replaceChildren(...[['What it does',e[0]],[dog?'Why he does it':'Why they use it',e[1]],e[3]?['How they learned it',e[3]]:[dog?'Where he’s from':'How they got it',L.h],['What happened',e[2]]].map(([h,x],i)=>{const s=el('section','in');s.style.setProperty('--i',i+2);s.append(el('h3','',h),el('p','',x));return s}));t.scrollTop=0;
+  shape();
+  // Too little room for both: the card waits until the attack is over.
+  if(!now&&gap[0]&&view[0]-gap[0]-gap[2]<220){told=null;note.hidden=true;shape();later=[mv,b];return}
+  slide(again?'30px':FAR,'0px',again?300:520,SPRING)}
+function away(dir=1,from=0){if(!told)return;const b=told[1],had=note.contains(document.activeElement);told=null;shape();if(model&&fx.on)fx.refit();
+  slide(from+'px',dir<0?'calc(-100% - 20px)':FAR,from?170:260,'cubic-bezier(.4,0,.9,.7)',()=>{if(!told)note.hidden=true});
+  if(had)(b.isConnected&&b.offsetParent?b:$('stage')).focus({preventScroll:true})}
+$('away').onclick=()=>away();
+// It can also be pushed away with a finger or the mouse: to the right, or to either side when it is as wide as the screen.
+note.addEventListener('pointerdown',e=>{grab=!told||e.button||e.target.closest('button')?null:{id:e.pointerId,x:e.clientX,y:e.clientY,d:0,v:0,at:e.timeStamp,on:false}});
+note.addEventListener('pointermove',e=>{const g=grab;if(!g||g.id!==e.pointerId)return;if(!e.buttons){loose(e);return}
+  const x=e.clientX-g.x;if(!g.on){if(Math.abs(x)<8||Math.abs(x)<=Math.abs(e.clientY-g.y))return;g.on=true;g.x+=x;for(const a of note.getAnimations())a.cancel();note.setPointerCapture(g.id);return}
+  const d=x<0&&!wing.classList.contains('low')?x/6:x;g.v=g.v*.5+(d-g.d)/Math.max(1,e.timeStamp-g.at)*.5;g.d=d;g.at=e.timeStamp;note.style.transform=`translateX(${d}px)`});
+function loose(e){const g=grab;if(!g||g.id!==e.pointerId)return;grab=null;note.style.transform='';if(!g.on||!told)return;const d=g.d,side=d>0||wing.classList.contains('low');
+  if(e.type==='pointerup'&&side&&(Math.abs(d)>note.offsetWidth*.3||Math.abs(d)>16&&g.v*d>0&&Math.abs(g.v)>.4&&e.timeStamp-g.at<90))away(Math.sign(d),d);else slide(d+'px','0px',300,SPRING)}
+note.addEventListener('pointerup',loose);note.addEventListener('pointercancel',loose);
+new ResizeObserver(()=>{if(!told)return;const g=gap+'';shape();if(g!==gap+''&&model&&fx.on)fx.refit()}).observe(note);
 
 // ---------- stats card ----------
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -333,9 +386,9 @@ function hint(){const p=$('page'),h=p.querySelector('h3'),on=open&&!!h&&h.getBou
 $('page').addEventListener('scroll',hint,{passive:true});
 $('more').onclick=()=>{const p=$('page');p.focus({preventScroll:true});p.scrollBy({top:p.querySelector('h3').getBoundingClientRect().top-p.getBoundingClientRect().top-p.firstChild.offsetHeight-8,behavior:calm?'auto':'smooth'})};
 function stats(on){if(on===open)return;open=on;if(on&&cur)card('170ms');if(on)ready();
-  $('stats').setAttribute('aria-expanded',on);document.body.classList.toggle('open',on);shape();if(model&&fx.on)fx.refit();hint()}
+  $('stats').setAttribute('aria-expanded',on);document.body.classList.toggle('open',on);const hid=told&&under&&view[0]<900;under=on&&!!told;shape();if(hid&&!on)slide(FAR,'0px',520,SPRING);if(model&&fx.on)fx.refit();hint()}
 $('stats').onclick=()=>stats(!open);$('shut').onclick=()=>{stats(false);$('stats').focus()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&open){if($('card').contains(document.activeElement))$('stats').focus();stats(false)}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(told&&!under)away();else if(open){if($('card').contains(document.activeElement))$('stats').focus();stats(false)}});
 // ---------- songs ----------
 // A song plays only when someone presses Play on a stats card. It plays in YouTube's own player, which stays on screen as YouTube's rules ask.
 const apple=/Apple/.test(navigator.vendor),tap=matchMedia('(pointer:coarse)').matches?'Tap':'Click',HINT={load:'Loading YouTube',video:tap+' the video to start it',bad:"YouTube won't play this one here.",fail:"YouTube didn't load."};
@@ -367,8 +420,9 @@ $('stop').append(icon(true),el('span','','Stop'));$('stop').onclick=stop;$('back
 // The stand moves into the space that the card, the name and the buttons leave.
 function aside(dt){const[w,h,c]=view,on=open&&w-c>=250?1:0,[up,low]=inset(!!fx.on),v=inset()[2],go=(low-up)/2,q=calm||!dt?1:Math.min(1,dt*9);
   pull+=(on-pull)*q;if(Math.abs(on-pull)<.002)pull=on;lift+=(go-lift)*q;if(Math.abs(go-lift)<.2)lift=go;
-  const n=fx.on&&!on&&main.classList.contains('side')?Math.max(0,Math.min(100,(1360-w)/4.4)):0;nudge+=(n-nudge)*q;if(Math.abs(n-nudge)<.2)nudge=n;  // clear of the list of attacks
-  const s=model.fit[jojo?1:0].s,z=fx.on?1:Math.min(1,distance(s,w/h)/distance(s,(w-c)/h)),zoom=(1+(z-1)*pull)*v;cam.zoom+=(zoom-cam.zoom)*q;cam.setViewOffset(w,h,c/2*pull-nudge,lift,w,h)}
+  const n=gap[0]?gap[2]/2:fx.on&&!on&&main.classList.contains('side')?Math.max(0,Math.min(100,(1360-w)/4.4)):0;nudge+=(n-nudge)*q;if(Math.abs(n-nudge)<.2)nudge=n;  // clear of the list of attacks
+  give+=(gap[0]-give)*q;if(Math.abs(gap[0]-give)<.3)give=gap[0];
+  const s=model.fit[jojo?1:0].s,fits=x=>fx.on||!x?1:Math.min(1,distance(s,w/h)/distance(s,(w-x)/h)),zoom=(1+(fits(c)-1)*pull)*fits(gap[0]+gap[2])*v;cam.zoom+=(zoom-cam.zoom)*q;cam.setViewOffset(w,h,c/2*pull+give/2-nudge,lift,w,h)}
 
 // ---------- loop ----------
 let last=performance.now(),vel=0,low=null;
@@ -396,6 +450,7 @@ async function draw(){const wait=n=>new Promise(r=>setTimeout(r,n));for(const[i,
   rt.dispose();rt.forceContextLoss()}
 
 async function load(){fetch('stats.json?v=0c4ffa86').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(cur)card()});
+  fetch('lore.json?v=92ee73c6').then(r=>r.ok?r.json():Promise.reject()).then(a=>{lore=a}).catch(()=>{lore=false}).finally(()=>{if(later)about(...later)});
   const r=await fetch('stands.json?v=5f335467');if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(),bits=[];let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('msg').textContent=`Loading stands, ${(n/1048576).toFixed(1)} MB`}
