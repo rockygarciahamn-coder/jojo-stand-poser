@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>JoJo stand poser</title>
-<meta name="description" content="Spin 46 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Watch their attacks, strike their poses, check their stats and play their songs.">
+<meta name="description" content="Spin 89 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Watch their attacks, strike their poses, check their stats and play their songs.">
 <meta name="theme-color" content="#15101c">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<meta property="og:type" content="website"><meta property="og:title" content="JoJo stand poser"><meta property="og:description" content="Spin 46 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Watch their attacks, strike their poses, check their stats and play their songs."><meta property="og:url" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/"><meta property="og:image" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="JoJo stand poser"><meta property="og:description" content="Spin 89 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Watch their attacks, strike their poses, check their stats and play their songs."><meta property="og:url" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/"><meta property="og:image" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;600&display=swap">
 <style>
@@ -170,8 +170,8 @@ body{grid-template:"main" minmax(0,1fr) "foot" auto/minmax(0,1fr)}main{grid-area
 <noscript><p style="padding:20px">This page needs JavaScript to show the stands.</p></noscript>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="attacks.js?v=0c8c6465"></script>
-<script src="moves.js?v=0fe4f765"></script>
+<script src="attacks.js?v=1278a14d"></script>
+<script src="moves.js?v=ea9e064f"></script>
 <script>
 {
 const $=id=>document.getElementById(id),T=window.THREE,main=document.querySelector('main');
@@ -379,12 +379,12 @@ async function draw(){const W=184,H=152,rt=new T.WebGLRenderer({alpha:true,antia
     await new Promise(r=>setTimeout(r,8))}
   rt.dispose();rt.forceContextLoss()}
 
-async function load(){fetch('stats.json?v=b1032aa0').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(cur)card()});
-  const r=await fetch('stands.json?v=a01f3912');if(!r.ok)throw Error(r.status);
+async function load(){fetch('stats.json?v=0c4ffa86').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(cur)card()});
+  const r=await fetch('stands.json?v=5f335467');if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(),bits=[];let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('msg').textContent=`Loading stands, ${(n/1048576).toFixed(1)} MB`}
   all=JSON.parse(await new Blob(bits).text());$('msg').hidden=true;
-  list();pose(true);turn(spin);size();show(all.find(s=>'#'+s.id===location.hash)||all.find(s=>s.id==='stone-free')||all[0],false);
+  list();pose(true);turn(spin);size();show(all.find(s=>'#'+s.id===location.hash)||all.find(s=>s.id==='star-platinum')||all[0],false);
   const ro=new ResizeObserver(size);ro.observe($('stage').parentElement);requestAnimationFrame(frame);document.body.classList.add('ready');draw()}
 load().catch(()=>{$('msg').hidden=false;$('msg').textContent='The stands did not load. Reload the page to try again.'});
 }
