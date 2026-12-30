@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>JoJo stand poser</title>
-<meta name="description" content="Spin 89 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Watch their attacks, strike their poses, check their stats and play their songs.">
+<meta name="description" content="Spin 89 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D, plus an original one. Watch their attacks, strike their poses, check their stats and play their songs.">
 <meta name="theme-color" content="#15101c">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<meta property="og:type" content="website"><meta property="og:title" content="JoJo stand poser"><meta property="og:description" content="Spin 89 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D. Watch their attacks, strike their poses, check their stats and play their songs."><meta property="og:url" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/"><meta property="og:image" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="JoJo stand poser"><meta property="og:description" content="Spin 89 blocky, Minecraft-style stands from JoJo&#x27;s Bizarre Adventure in 3D, plus an original one. Watch their attacks, strike their poses, check their stats and play their songs."><meta property="og:url" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/"><meta property="og:image" content="https://rockygarciahamn-coder.github.io/jojo-stand-poser/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;600&display=swap">
 <style>
@@ -48,9 +48,9 @@ button{font:600 16px Rubik,system-ui,sans-serif;color:inherit;border:0;cursor:po
 #cap b{margin:0 5px;font:400 20px/1.25 "Dela Gothic One",Impact,sans-serif}#cap i{display:inline-block;margin:0 5px;font:400 15px/1.25 "Dela Gothic One",sans-serif;color:#ffe9a8}#cap i:empty{display:none}#cap p:empty{display:none}#cap p{margin:2px 0 0;font-size:15px;line-height:1.35}
 main:not(.side) #cap{top:10px;bottom:auto;transform:translateY(-12px)}main:not(.side) #cap.on{transform:none}.hitting:not(.side) header{visibility:hidden}
 /* A phone on its side: the caption takes the place of the buttons while an attack plays. */
-.side.short #left{gap:8px;top:10px;bottom:66px}.side.short h1{font-size:26px}.side.short header p,.side.short #moves h2{display:none}.side.short.hitting #left{bottom:8px}.side.short.hitting #ctl{visibility:hidden}.side.short #cap{left:var(--col,190px);right:max(56px,var(--note));bottom:10px;padding:7px 22px 9px}.side.short #cap p{font-size:14px}.open .side.short #cap{right:calc(var(--card) + 50px)}
+.side.short #left{gap:8px;top:10px;bottom:66px}.side.short h1{font-size:26px}.side.short header p,.side.short #moves h2{display:none}.side.short.plain #who{display:block;margin:0}.side.short.hitting #left{bottom:8px}.side.short.hitting #ctl{visibility:hidden}.side.short #cap{left:var(--col,190px);right:max(56px,var(--note));bottom:10px;padding:7px 22px 9px}.side.short #cap p{font-size:14px}.open .side.short #cap{right:calc(var(--card) + 50px)}
 .tiny #moves{display:none}
-.mid #ctl{gap:6px}.mid #ctl button{padding:0 12px}.slim #ctl{padding:0 6px;flex-wrap:nowrap}.slim #ctl button{padding:0 clamp(5px,(var(--free,100vw) - 310px)*.1,12px);font-size:clamp(12px,var(--free,100vw)*.044,16px)}.slim #prev,.slim #next{display:none}.thin #ctl{gap:4px;padding:0 4px}.thin #ctl button{min-width:0}.low:not(.side) #cap p{display:none}
+.mid #ctl{gap:6px}.mid #ctl button{padding:0 12px}.slim #ctl{padding:0 6px;flex-wrap:nowrap}.slim #ctl button{white-space:nowrap;padding:0 clamp(4px,(var(--free,100vw) - 325px)*.1,12px);font-size:clamp(12px,var(--free,100vw)*.044,16px)}.slim #prev,.slim #next{display:none}.thin #ctl{gap:4px;padding:0 4px}.thin #ctl button{min-width:0}.low:not(.side) #cap p{display:none}
 #pose{display:flex;background:#fffdf6;border-radius:4px;padding:3px}
 #pose button{min-height:40px;border-radius:3px;background:none}
 #ctl button[aria-pressed=true]{background:#15101c;color:#fffdf6}
@@ -156,12 +156,18 @@ body{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 .playing #wing.low{grid-area:main}
 .open.playing #tube{animation:open .35s cubic-bezier(.2,1,.3,1)}@keyframes open{from{transform:translateY(28px)}}
 .tapme #tube iframe{outline:6px solid #ffe9a8;outline-offset:-1px;animation:blink 1s steps(2,jump-none) infinite}@keyframes blink{to{outline-color:#15101c}}
+#sound{position:absolute;left:50%;bottom:max(76px,18%);transform:translateX(-50%);display:flex;align-items:center;gap:13px;min-height:60px;padding:10px 24px 10px 20px;border-radius:4px;background:#15101c;color:#ffe9a8;font:400 clamp(19px,2.3vw,28px)/1.1 "Dela Gothic One",Impact,sans-serif;white-space:nowrap;animation:beat 1.1s ease-in-out infinite}
+#sound:hover{color:#fffdf6}#sound svg{flex:none;width:1.25em;height:1.25em}@keyframes beat{50%{transform:translateX(-50%) scale(1.07)}}
+.open #sound{left:calc(50% - var(--card)/2)}@media(max-width:899px){.open #sound{visibility:hidden}}
 @media(max-width:699px),(max-height:560px){
+#sound{bottom:72px;min-height:54px;padding:8px 18px 8px 15px;gap:10px}
 .playing #wing.low{grid-area:main/main/foot/main}
 .playing{grid-template:"main main" minmax(0,1fr) "foot foot" auto "tube now" auto/200px minmax(0,1fr)}.open.playing{grid-template:"main" minmax(0,1fr) "tube" auto/minmax(0,1fr)}
 .playing #who,.playing #prev,.playing #next,.open.playing footer{display:none}.playing h1{font-size:28px}.open.playing #song i+i:not(.say){display:none}.open.playing #song{padding-block:8px}
 .playing #bar{padding:6px 10px 0}.playing #list{min-height:0;padding:6px 10px 10px}.playing #list img,.playing #list i{height:48px}.playing #list button{width:80px}
+.playing .plain #who{display:block;margin-top:5px}
 #now{flex-direction:column;align-items:stretch;padding:12px 8px 8px 12px;gap:8px}#now p{font-size:15px;overflow:hidden}#now p>*{display:block}#now p span:not(:empty)::before{content:none}#now em:not(:empty){margin:6px 0 0}#now div{flex-wrap:wrap}#stop{flex:1}}
+@media(max-width:349px){#sound{padding:8px 13px 8px 11px;gap:8px;font-size:16px}}
 @media(max-width:699px) and (max-height:639px),(max-height:560px){.playing #bar{display:none}}
 @media(min-width:560px) and (max-height:560px){
 .playing{grid-template:"main tube" minmax(0,1fr) "foot now" auto/minmax(0,1fr) clamp(200px,36vw,240px)}.open.playing{grid-template:"main tube" minmax(0,1fr)/minmax(0,1fr) min(356px,44vw)}
@@ -182,6 +188,7 @@ body{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 <div id="ctl"><button id="prev" aria-label="Previous stand">←</button>
 <div id="pose" role="group" aria-label="Pose"><button id="normal" aria-pressed="false">Normal</button><button id="jojo" aria-pressed="true">JoJo pose</button></div>
 <button id="shade" aria-pressed="true" aria-label="JoJo shading"><span>JoJo shading</span><span>Shading</span></button><button id="spin" aria-pressed="true">Spin</button><button id="reset">Reset</button><button id="next" aria-label="Next stand">→</button></div>
+<button id="sound" hidden></button>
 <div id="pull"><button id="stats" aria-expanded="false" aria-controls="card">Stats</button>
 <aside id="card" aria-label="Stand stats"><div id="sheet"><button id="shut" aria-label="Close stats">×</button><div id="page" tabindex="0" role="group" aria-label="Stats and powers"></div><button id="more"></button></div><div id="song"></div></aside></div>
 </main>
@@ -200,7 +207,7 @@ body{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 {
 const $=id=>document.getElementById(id),T=window.THREE,main=document.querySelector('main');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let all=[],cur=null,model=null,part=0,jojo=true,t=1,spin=!calm,thumbs={},facts=null,open=false,song='',state='off',failed='',yt=null,up=false,cue='',phase=-1,runs=0,wait=0,check=0,late=0,pull=0,view=[1,1,0],lift=0,nudge=0,edge=null;
+let all=[],cur=null,model=null,part=0,jojo=true,t=1,spin=!calm,thumbs={},facts=null,open=false,own=false,muted=false,seen=false,asked=-1e4,song='',state='off',failed='',yt=null,up=false,cue='',phase=-1,runs=0,wait=0,check=0,late=0,pull=0,view=[1,1,0],lift=0,nudge=0,edge=null;
 let lore=null,told=null,later=null,under=false,gap=[0,0,0],give=0,grab=null;
 const light=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>120};
 
@@ -270,7 +277,7 @@ function show(s,push=true){if(!s)return;fx.stop(true);about();tell();
   document.body.style.setProperty('--dot',light(s.bg)?'rgba(0,0,0,.13)':'rgba(255,255,255,.13)');
   $('name').textContent=s.name;$('who').textContent=`Part ${s.part}, ${s.user}`;
   if(push){try{history.replaceState(null,'','#'+s.id)}catch{}}
-  home();mark();moves();card()}
+  home();mark();moves();card();tune()}
 function mark(){for(const b of $('list').querySelectorAll('button')){const on=b.dataset.id===cur.id;b.setAttribute('aria-current',on);
   if(on){const l=$('list'),x=b.offsetLeft-l.offsetLeft-(l.clientWidth-b.offsetWidth)/2;l.scrollTo({left:x,behavior:calm?'auto':'smooth'})}}}
 const shown=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(s=>(!part||s.part===part)&&(!q||(s.name+' '+s.user).toLowerCase().includes(q)))};
@@ -294,7 +301,7 @@ $('stage').addEventListener('keydown',e=>{$('stage').classList.remove('held');co
   if(k&&model){e.preventDefault();turn(false);cam.position.sub(orb.target).applyAxisAngle(new T.Vector3(0,1,0),k).add(orb.target);orb.update()}
   if(e.key===' '){e.preventDefault();pose(!jojo)}});
 addEventListener('hashchange',()=>{const s=all.find(x=>'#'+x.id===location.hash);if(s&&s!==cur)show(s,false)});
-{const bar=$('bar');for(const[p,n]of[[0,'All'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[6,'Part 6'],[7,'Part 7'],[8,'Part 8'],[9,'Part 9']]){const b=document.createElement('button');
+{const bar=$('bar');for(const[p,n]of[[0,'All'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[6,'Part 6'],[7,'Part 7'],[8,'Part 8'],[9,'Part 9'],[67,'Part 67']]){const b=document.createElement('button');
   b.textContent=n;b.setAttribute('aria-pressed',p===0);b.onclick=()=>{part=p;for(const x of bar.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);list()};bar.append(b)}
   const q=document.createElement('input');q.id='q';q.type='search';q.placeholder='Find a stand';q.setAttribute('aria-label','Find a stand or its user');q.oninput=list;const a=document.createElement('a');a.href='credits.html';a.textContent='Credits';bar.append(q,a)}
 
@@ -310,15 +317,15 @@ const fx=window.Attacks(T,{guest,scene,cam,orb,pen:ink,stage:$('stage'),sky:$('s
   ink:c=>c?main.style.setProperty('--ink',c):main.style.removeProperty('--ink'),over:()=>tell(),settle:m=>{if(m===model){t=jojo?1:0;vel=0;setPose(model,t)}},
   edges:()=>{if(edge)return edge;const[up,low]=inset(true),[w,,c]=view,side=main.classList.contains('side');return edge=[side&&!bare()?Math.min(w*.34,Math.max($('moves').offsetWidth,$('name').offsetWidth*.58)+30):8,up+6,gap[0]||(open&&w-c>=250?c:0)+$('stats').offsetWidth-20,low+4]},
   room:()=>{const[w,h,c]=view,[up,low,z]=inset(true);return[(h-up-low)/h/z,(open&&w-c>=250?w-c:w-gap[0]-gap[2])/w/z]}});
-function moves(){fx.warm(cur.id);const l=$('moves');l.replaceChildren(el('h2','','Attacks'));l.scrollTo(0,0);
-  for(const mv of fx.list[cur.id]||[]){const b=el('button','',mv.n);b.onclick=()=>{if(!model)return;about(mv,b);tell(mv,b);fx.play(model,mv)};l.append(b)}main.style.setProperty('--col',l.offsetWidth+26+'px')}
+function moves(){fx.warm(cur.id);const l=$('moves'),has=fx.list[cur.id]||[];l.hidden=!has.length;main.classList.toggle('plain',l.hidden);l.replaceChildren(el('h2','','Attacks'));l.scrollTo(0,0);
+  for(const mv of has){const b=el('button','',mv.n);b.onclick=()=>{if(!model)return;about(mv,b);tell(mv,b);fx.play(model,mv)};l.append(b)}main.style.setProperty('--col',l.offsetWidth+26+'px')}
 // While an attack plays, its button is marked and its name and what it does are written over the stage.
 function tell(mv,b){for(const x of $('moves').querySelectorAll('button'))x.setAttribute('aria-current',x===b);main.classList.toggle('hitting',!!mv);$('cap').classList.toggle('on',!!mv);if(!mv){if(later&&lore)about(...later,true);return}
   const l=$('moves'),own=b.offsetParent===l;l.scrollTo({left:b.offsetLeft-(own?0:l.offsetLeft)-(l.clientWidth-b.offsetWidth)/2,top:b.offsetTop-(own?0:l.offsetTop)-(l.clientHeight-b.offsetHeight)/2,behavior:calm?'auto':'smooth'});
   const[n,j,d]=$('cap').children;n.textContent=mv.n;j.textContent=mv.j||'';d.textContent=told?'':mv.d}
 // How much of the stage the name and the buttons cover, at the top and at the bottom, and how much smaller that makes the stand.
 function inset(hit){const[w,h]=view,m=main.classList,side=m.contains('side');if(bare())return[0,0,1];
-  const f=model.fit[jojo?1:0].s,all=side?h<420?[w<560?50:10,68]:[0,0]:[m.contains('squat')?8:Math.max(h<300?40:56,Math.min(h*.24,$('who').parentElement.offsetHeight+22)),m.contains('tiny')||m.contains('solo')?68:gap[1]?gap[1]+60:120],tall=h*f.y/2/Math.tan(cam.fov*Math.PI/360)/distance(f,w/h),z=Math.min(1,(h-all[0]-all[1])/tall);
+  const f=model.fit[jojo?1:0].s,all=side?h<420?[w<560?50:10,68]:[0,0]:[m.contains('squat')?8:Math.max(h<300?40:56,Math.min(h*.24,$('who').parentElement.offsetHeight+22)),m.contains('tiny')||m.contains('solo')||m.contains('plain')&&$('sound').hidden?68:gap[1]?gap[1]+60:m.contains('plain')?132:120],tall=h*f.y/2/Math.tan(cam.fov*Math.PI/360)/distance(f,w/h),z=Math.min(1,(h-all[0]-all[1])/tall);
   const cap=$('cap').offsetHeight+16;return hit?side?h<420?[8,Math.min(cap+2,h*.4),z]:[14,cap+66,z]:[m.contains('mute')?8:Math.min(cap+4,h*.35),all[1],z]:[...all,z]}
 
 // ---------- about an attack ----------
@@ -377,8 +384,8 @@ function card(wait='0ms'){$('pull').style.setProperty('--w',wait);const p=$('pag
     if(to){const b=el('button','',v);b.onclick=()=>show(to);dd.append(b)}
     else if(k==='Type'){const u=el('ul','tags');for(const t of v)u.append(el('li',/Humanoid|Phenomenon/.test(t)?'form':'',t));dd.append(u);if(look)dd.append(el('span','',look))}
     else dd.textContent=v;d.append(el('dt','',k),dd)}
-  put(el('h3','',cur.id==='iggy'?'About him':'Powers'));const u=put(el('ul'));for(const x of f.powers)u.append(el('li','',x));
-  const src=put(el('p','src'));for(const[t,u]of[['Facts from the JoJo Wiki',f.wiki],[f.by?'Model by '+f.by:'Model made for this site','credits.html#'+cur.id]]){const w=el('a','',t);w.href=u;if(u===f.wiki){w.target='_blank';w.rel='noopener'}src.append(w)}
+  put(el('h3','',cur.id==='iggy'||cur.id==='all-my-fellas'?'About him':'Powers'));const u=put(el('ul'));for(const x of f.powers)u.append(el('li','',x));
+  const src=put(el('p','src'));for(const[t,u]of[...f.wiki?[['Facts from the JoJo Wiki',f.wiki]]:[],[f.by?'Model by '+f.by:'Model made for this site','credits.html#'+cur.id]]){const w=el('a','',t);w.href=u;if(u===f.wiki){w.target='_blank';w.rel='noopener'}src.append(w)}
   bar.append(el('div'),el('div','do'));label();ready();hint()}
 // A tab at the foot of the page points to the powers while they are out of sight.
 function hint(){const p=$('page'),h=p.querySelector('h3'),on=open&&!!h&&h.getBoundingClientRect().bottom>p.getBoundingClientRect().bottom-16;
@@ -390,8 +397,9 @@ function stats(on){if(on===open)return;open=on;if(on&&cur)card('170ms');if(on)re
 $('stats').onclick=()=>stats(!open);$('shut').onclick=()=>{stats(false);$('stats').focus()};
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(told&&!under)away();else if(open){if($('card').contains(document.activeElement))$('stats').focus();stats(false)}});
 // ---------- songs ----------
-// A song plays only when someone presses Play on a stats card. It plays in YouTube's own player, which stays on screen as YouTube's rules ask.
-const apple=/Apple/.test(navigator.vendor),tap=matchMedia('(pointer:coarse)').matches?'Tap':'Click',HINT={load:'Loading YouTube',video:tap+' the video to start it',bad:"YouTube won't play this one here.",fail:"YouTube didn't load."};
+// A song plays when someone presses Play on a stats card. It plays in YouTube's own player, which stays on screen as YouTube's rules ask.
+// ALL MY FELLAS is the one stand that starts his own song when his page opens. That one stops again when someone moves on to another stand.
+const apple=/Apple/.test(navigator.vendor),touch=matchMedia('(pointer:coarse)').matches,tap=touch?'Tap':'Click',HINT={load:'Loading YouTube',ask:tap+' for sound',loud:tap+' the video to turn on the sound',video:tap+' the video to start it',bad:"YouTube won't play this one here.",fail:"YouTube didn't load."};
 const icon=stop=>{const i=sv('svg',{viewBox:'0 0 16 18','aria-hidden':'true'});i.append(sv('path',{d:stop?'M1 2h14v14H1z':'M1 1v16l14-8z',fill:'currentColor'}));return i};
 let api=null;const youtube=()=>api=api||new Promise((yes,no)=>{const s=el('script');window.onYouTubeIframeAPIReady=yes;s.onerror=()=>{api=null;s.remove();no()};s.src='https://www.youtube.com/iframe_api';document.head.append(s)});
 // song: whose song is on, or '' for none. state: how it is going. cue: the video YouTube's player holds.
@@ -402,20 +410,40 @@ function label(){const q=$('song').firstChild,box=$('song').lastChild,f=facts&&f
   a.replaceChildren(icon(here),el('span','',here?'Stop':'Play'),el('small','','YouTube video'));a.setAttribute('aria-label',`${here?'Stop':'Play'} ${s.title} by ${s.by}`);
   let b=$('halt');if(song&&!here&&!b){b=el('button');b.id='halt';b.append(icon(true));b.setAttribute('aria-label','Stop '+facts[song].song.title);b.onclick=stop;box.prepend(b)}else if(b&&(here||!song))b.remove()}
 function say(x){state=x;const s=song&&facts[song].song,[b,by,e]=$('now').querySelectorAll('b,p span,em');b.textContent=s?s.title:'';by.textContent=s?s.by:'';e.textContent=s&&HINT[x]||'';
-  document.body.classList.toggle('playing',!!song);document.body.classList.toggle('tapme',x==='video');if(cur){label();hint()}}
+  document.body.classList.toggle('playing',!!song);document.body.classList.toggle('tapme',x==='video'||x==='loud');
+  const again=x==='fail'&&own,g=$('sound');g.hidden=x!=='ask'&&!again;g.lastChild.textContent=again?'Try the song again':HINT.ask;if(cur){label();hint()}}
 // Safari only allows sound inside the tap itself. So the player gets ready when a card opens, without playing anything.
 function ready(){clearTimeout(wait);if(!open||song||!facts||!cur)return;wait=setTimeout(()=>{if(!open||song)return;const v=facts[cur.id].song.v;if(!$('tube').firstChild)player(v);else if(up&&v!==cue){cue=v;yt.cueVideoById(v)}},$('tube').firstChild?500:0)}
 function player(v){const run=++runs,mine=()=>run===runs,spot=el('div');cue=v;up=false;clearTimeout(late);late=setTimeout(()=>mine()&&!up&&lost(),20000);$('tube').replaceChildren(spot);
   youtube().then(()=>{if(!mine())return;const me=yt=new YT.Player(spot,{videoId:v,playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
-    onReady(){if(!mine())return;clearTimeout(late);up=true;if(song)go()},
-    onStateChange(e){if(!mine())return;phase=e.data;if(!song){if(phase===1||phase===3)me.stopVideo()}else if(phase===1)say('on');else if(phase===0)stop()},
-    onAutoplayBlocked(){if(mine()&&song)say('video')},
+    onReady(){if(!mine())return;clearTimeout(late);up=true;if(!song)return;if(own&&apple&&touch)hush();else go()},
+    onStateChange(e){if(!mine())return;phase=e.data;if(!song){if(phase===1||phase===3)me.stopVideo()}else if(phase===1)say(muted?'ask':'on');else if(phase===0){if(own){me.seekTo(0,true);me.playVideo()}else stop()}},
+    onAutoplayBlocked(){if(!mine()||!song)return;if(own&&performance.now()-asked>3000)hush();else say('video')},
     onError(){if(mine()&&song)say('bad')}}})},()=>{if(mine())lost()})}
-function go(){const v=facts[song].song.v;phase=-1;if(v===cue)yt.playVideo();else{cue=v;yt.loadVideoById(v)}clearTimeout(check);check=setTimeout(()=>{if(song&&state==='load'&&phase!==1&&phase!==3)say('video')},apple?1800:4000)}
-function play(){clearTimeout(wait);song=cur.id;failed='';say('load');if(!$('tube').firstChild)player(facts[song].song.v);else if(up)go();mark()}
-function stop(){const seen=document.activeElement;clearTimeout(check);song='';failed='';if(up)yt.stopVideo();say('off');if(cur)mark();if(seen&&!seen.offsetParent)$(open?'play':'stats').focus()}
+function go(){const v=facts[song].song.v;phase=-1;if(v===cue)yt.playVideo();else{cue=v;yt.loadVideoById(v)}clearTimeout(check);check=setTimeout(()=>{if(!song||state!=='load'||phase===1||phase===3)return;if(own)hush();else say('video')},apple?1800:4000)}
+function play(self){clearTimeout(wait);own=self===true;song=cur.id;failed='';say('load');if(!$('tube').firstChild)player(facts[song].song.v);else if(up)go();mark()}
+function stop(){const seen=document.activeElement;clearTimeout(check);song='';failed='';own=false;if(up){yt.stopVideo();if(muted)yt.unMute()}muted=false;say('off');if(cur)mark();if(seen&&seen!==document.body&&!seen.offsetParent)$(open?'play':'stats').focus()}
+// The stand on screen has changed.
+function tune(){if(!facts)return;if(own&&song!==cur.id){stop();ready()}if(facts[cur.id].song.auto&&song!==cur.id)play(true)}
+// Browsers hold back sound until the first tap. Until then his song plays silently, which they allow, and a button asks for that tap.
+function hush(){if(!muted){muted=true;seen=false;phase=-1;yt.mute();yt.loadVideoById(cue=facts[song].song.v)}say('ask')}
+// The tap: turn the sound on and start the song over. After a browser has blocked it, YouTube's player ignores "play", so the song is loaded again.
+function sound(click){asked=click?performance.now():-1e4;clearTimeout(check);const going=phase===1||phase===3;
+  if(muted){muted=false;yt.unMute();if(phase===1)yt.seekTo(0,true)}
+  if(!going){yt.playVideo();if(phase!==2){phase=-1;yt.loadVideoById(cue=facts[song].song.v)}}
+  say(phase===1?'on':'load');check=setTimeout(refused,1500)}
+// If the browser held the sound back anyway, it wants that tap on the video itself.
+function refused(late){if(!own||!song||!up||state==='bad')return;const m=yt.isMuted();if(phase===3||phase===1&&!m)return;
+  if(phase!==1&&phase!==2&&!late)check=setTimeout(refused,5000,true);else if(asked>0)say(phase===1?'loud':'video');else hush()}
+// Any tap will do, except one that goes to another stand or stops the song. The stage swallows its own clicks on a phone, so it counts the end of a touch.
+const wake=e=>{if(own&&up&&song&&/ask|loud|video/.test(state)&&!e.target.closest('a,#stop,#halt,#play,.go,#prev,#next,#list button:not([aria-current=true])'))sound(e.type==='click')};
+document.addEventListener('click',wake,true);$('stage').addEventListener('touchend',wake);
+// Someone can also turn the sound on in the player.
+setInterval(()=>{if(!own||!up||!/ask|loud|video/.test(state))return;if(yt.isMuted())seen=true;else if(seen&&phase===1){seen=muted=false;say('on')}},700);
 // YouTube is blocked or too slow: say so on the card, and start over at the next press.
 function lost(){clearTimeout(late);runs++;up=false;yt=null;$('tube').textContent='';if(!song)return;failed=song;song='';say('fail');mark()}
+{const i=sv('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});i.append(sv('path',{d:'M3 9v6h4l6 5V4L7 9z',fill:'currentColor'}),sv('path',{d:'M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13',fill:'none',stroke:'currentColor','stroke-width':2.4,'stroke-linecap':'round'}));$('sound').append(i,el('span'))}
+$('sound').onclick=()=>{if(state==='fail')play(true)};
 $('stop').append(icon(true),el('span','','Stop'));$('stop').onclick=stop;$('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);
 // The stand moves into the space that the card, the name and the buttons leave.
 function aside(dt){const[w,h,c]=view,on=open&&w-c>=250?1:0,[up,low]=inset(!!fx.on),v=inset()[2],go=(low-up)/2,q=calm||!dt?1:Math.min(1,dt*9);
@@ -449,9 +477,9 @@ async function draw(){const wait=n=>new Promise(r=>setTimeout(r,n));for(const[i,
     await new Promise(r=>setTimeout(r,8))}
   rt.dispose();rt.forceContextLoss()}
 
-async function load(){fetch('stats.json?v=0c4ffa86').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(cur)card()});
+async function load(){fetch('stats.json?v=350fad5c').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(cur){card();tune()}});
   fetch('lore.json?v=92ee73c6').then(r=>r.ok?r.json():Promise.reject()).then(a=>{lore=a}).catch(()=>{lore=false}).finally(()=>{if(later)about(...later)});
-  const r=await fetch('stands.json?v=5f335467');if(!r.ok)throw Error(r.status);
+  const r=await fetch('stands.json?v=971ec3ff');if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(),bits=[];let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('msg').textContent=`Loading stands, ${(n/1048576).toFixed(1)} MB`}
   all=JSON.parse(await new Blob(bits).text());$('msg').hidden=true;

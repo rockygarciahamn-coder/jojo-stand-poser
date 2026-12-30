@@ -1,6 +1,6 @@
 # JoJo stand poser
 
-Spin 89 blocky, Minecraft-style stands from JoJo's Bizarre Adventure in 3D. Watch their attacks, strike their poses, check their stats and play their songs.
+Spin 89 blocky, Minecraft-style stands from JoJo's Bizarre Adventure in 3D, plus an original one. Watch their attacks, strike their poses, check their stats and play their songs.
 
 See it live: https://rockygarciahamn-coder.github.io/jojo-stand-poser/
 
