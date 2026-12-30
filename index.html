@@ -295,7 +295,7 @@ $('stage').addEventListener('keydown',e=>{$('stage').classList.remove('held');co
   if(k&&model){e.preventDefault();turn(false);cam.position.sub(orb.target).applyAxisAngle(new T.Vector3(0,1,0),k).add(orb.target);orb.update()}
   if(e.key===' '){e.preventDefault();pose(!jojo)}});
 addEventListener('hashchange',()=>{const s=all.find(x=>'#'+x.id===location.hash);if(s&&s!==cur)show(s,false)});
-{const bar=$('bar');for(const[p,n]of[[0,'All'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[6,'Part 6'],[7,'Part 7'],[8,'Part 8'],[9,'Part 9'],[67,'Part 67']]){const b=document.createElement('button');
+{const bar=$('bar');for(const[p,n]of[[0,'All'],[3,'Part 3'],[4,'Part 4'],[5,'Part 5'],[6,'Part 6'],[7,'Part 7'],[8,'Part 8'],[9,'Part 9'],['Custom','Part Custom']]){const b=document.createElement('button');
   b.textContent=n;b.setAttribute('aria-pressed',p===0);b.onclick=()=>{part=p;for(const x of bar.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);list()};bar.append(b)}
   const q=document.createElement('input');q.id='q';q.type='search';q.placeholder='Find a stand';q.setAttribute('aria-label','Find a stand or its user');q.oninput=list;const a=document.createElement('a');a.href='credits.html';a.textContent='Credits';bar.append(q,a)}
 
@@ -452,7 +452,7 @@ async function draw(){const wait=n=>new Promise(r=>setTimeout(r,n));for(const[i,
 
 async function load(){fetch('stats.json?v=648144c7').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(cur)card()});
   fetch('lore.json?v=92ee73c6').then(r=>r.ok?r.json():Promise.reject()).then(a=>{lore=a}).catch(()=>{lore=false}).finally(()=>{if(later)about(...later)});
-  const r=await fetch('stands.json?v=971ec3ff');if(!r.ok)throw Error(r.status);
+  const r=await fetch('stands.json?v=743c73f4');if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(),bits=[];let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('msg').textContent=`Loading stands, ${(n/1048576).toFixed(1)} MB`}
   all=JSON.parse(await new Blob(bits).text());$('msg').hidden=true;
