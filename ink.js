@@ -148,14 +148,17 @@ function geo(g, {round = .55, unit = 1, flat = 0, center, half} = {}) { const p 
 const look = {az: 50, el: 38}, cast = sun.shadow.camera, home = sun.position.clone(); gl.shadowMap.enabled = true; gl.shadowMap.type = T.BasicShadowMap; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.002; sun.shadow.normalBias = .03; scene.add(sun.target);
 // A shadow color that leans from purple toward another color, so each stand and each attack has its own.
 const hsl = {}, own = C('#5a3f8c'), want = C('#5a3f8c'), tone = (c, pull) => { C(c).getHSL(hsl); let d = ((hsl.h - .73 + 1.5) % 1) - .5; return new T.Color().setHSL((.73 + d * pull + 1) % 1, .38 + hsl.s * .08, .4) };
-let mood = 0, flash = 0, beat = 0, rest = 0, swing = 0; const from = new V3, aim = new V3;
-const api = {U, mat, shine, line, edge, geo, plain, blaze, ground, get on() { return on },
+let mood = 0, flash = 0, beat = 0, rest = 0, swing = 0; const from = new V3, from2 = new V3, aim = new V3;
+const api = {U, LINE, floor, mat, shine, line, edge, geo, plain, blaze, ground, get on() { return on },
   set(v) { on = v; U.jOn.value = +v; for (const m of lines) m.visible = v; sun.castShadow = v; if (!v) { sun.position.copy(home); sun.target.position.set(0, 0, 0); sun.target.updateMatrixWorld() } },
   // Every stand has shadows that go with its background.
   dress(bg) { C(bg).getHSL(hsl); own.copy(tone(new T.Color().setHSL((hsl.h + .5) % 1, hsl.s, .5), .3)); want.copy(own); U.jDark.value.copy(own); U.jHit.value = U.jBoil.value = flash = mood = swing = 0 },
   // An attack can color the shadows for a while, and a big hit turns everything into two colors for a moment.
   tint(c, life) { const h = /#[0-9a-f]{6}/i.exec(c); if (h) { want.copy(tone(h[0], .6)); mood = life } },
   strike(c, p) { if (calm || rest > 0) return; flash = .26; rest = .7; U.jHot.value.set(c || '#fff6d8'); if (p) { swing = .55; from.copy(p) } },
+  // A whole world has one sun. Its shadows are drawn around the place at, r wide, in steps of one shadow pixel so that they do not swim.
+  field(dt, at, r, dir, busy) { if (on) { const d = U.jSun.value.copy(dir), c = sun.target.position.copy(at), w = 2 * r / sun.shadow.mapSize.x, x = aim.set(d.z, 0, -d.x).normalize(), y = from2.crossVectors(d, x); for (const v of [x, y]) { const k = c.dot(v); c.addScaledVector(v, Math.round(k / w) * w - k) } sun.target.updateMatrixWorld(); sun.position.copy(c).addScaledVector(d, 48); cast.left = cast.bottom = -r; cast.right = cast.top = r; cast.near = 1; cast.far = 110; cast.updateProjectionMatrix() }
+    if (mood > 0 && (mood -= dt) <= 0 || !busy) want.copy(own); U.jDark.value.lerp(want, calm ? 1 : Math.min(1, dt * 9)); rest -= dt; flash = Math.max(0, flash - dt); U.jHit.value = on ? Math.min(1, flash / .15) : 0; if (busy && !calm && (beat += dt) > .13) { beat = 0; U.jBoil.value = (U.jBoil.value + .37) % 64 } },
   tick(dt, cam, at, m, busy) { if (!on) return; const d = U.jSun.value, a = Math.atan2(cam.position.x - at.x, cam.position.z - at.z) - look.az * D, e = look.el * D, k = m.k || m.unit || 1; d.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
     const c = sun.target.position.set(0, m.fit[0].floor + k, (busy ? .8 : 0) * k), r = (busy ? 2.6 : 1.7) * k; sun.target.updateMatrixWorld(); if (swing > 0) { swing -= dt; aim.copy(from).sub(c); aim.y = 0; aim.normalize().multiplyScalar(.9); aim.y = .42; d.lerp(aim.normalize(), Math.min(1, swing / .3)).normalize() } sun.position.copy(c).addScaledVector(d, 6 * k); cast.left = cast.bottom = -r; cast.right = cast.top = r; cast.near = .1; cast.far = 12 * k; cast.updateProjectionMatrix(); U.jUnit.value = k; LINE.value = .0125 * k; floor.scale.setScalar(r * 2); floor.position.set(c.x, (m.ground ?? m.fit[0].floor) - .02, c.z);
     if (mood > 0 && (mood -= dt) <= 0 || !busy) want.copy(own); U.jDark.value.lerp(want, calm ? 1 : Math.min(1, dt * 9)); rest -= dt; flash = Math.max(0, flash - dt); U.jHit.value = Math.min(1, flash / .15);

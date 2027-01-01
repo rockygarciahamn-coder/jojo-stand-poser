@@ -20,6 +20,7 @@ main::before{content:"";position:absolute;inset:0;background:radial-gradient(cir
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
 #stage:active{cursor:grabbing}
 #sky,#rays,#lens{position:absolute;inset:0;pointer-events:none;opacity:0}#lens{opacity:1;visibility:hidden}
+#fuse{position:absolute;left:0;right:0;top:0;height:5px;background:var(--ink);pointer-events:none;transform:scaleX(0);transform-origin:0 0}
 /* Speed lines, drawn around whatever the attack is doing. */
 #rays.in{background:repeating-conic-gradient(from var(--a) at 50% 46%,var(--c) 0 .8deg,transparent 1deg 4.3deg,var(--d) 4.5deg 4.9deg,transparent 5.1deg 7.7deg,var(--c) 7.9deg 9.3deg,transparent 9.5deg 13deg);-webkit-mask:radial-gradient(farthest-side at 50% 46%,transparent 34%,#000 96%);mask:radial-gradient(farthest-side at 50% 46%,transparent 34%,#000 96%)}
 #rays.side{background:repeating-linear-gradient(180deg,transparent 0 13px,var(--c) 13px 15px,transparent 15px 37px,var(--d) 37px 41px,transparent 41px 58px) 0 var(--y);-webkit-mask:linear-gradient(90deg,#000,transparent 40% 60%,#000);mask:linear-gradient(90deg,#000,transparent 40% 60%,#000)}
@@ -175,7 +176,7 @@ body{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 <div id="sfx" aria-hidden="true"><b style="left:5%;top:34%;transform:rotate(-8deg)">ゴ</b><b style="left:17%;top:56%;transform:rotate(6deg) scale(.8)">ゴ</b><b style="right:6%;top:12%;transform:rotate(9deg)">ゴ</b><b style="right:16%;top:44%;transform:rotate(-5deg) scale(.85)">ゴ</b></div>
 <div id="sky"></div><div id="rays"></div>
 <canvas id="stage" tabindex="0" aria-label="3D stand. Drag to spin, pinch or scroll to zoom, arrow keys to turn."></canvas>
-<div id="lens"></div>
+<div id="lens"></div><div id="fuse" aria-hidden="true"></div>
 <div id="left"><header><h1 id="name">JoJo stand poser</h1><p id="who">Drag to spin, scroll or pinch to zoom</p></header>
 <div id="moves" role="group" aria-label="Attacks"></div></div>
 <div id="cap" role="status"><b></b><i lang="ja"></i><p></p></div>
@@ -193,16 +194,16 @@ body{--card:min(100% - 48px,clamp(380px,40vw,440px))}
 <noscript><p style="padding:20px">This page needs JavaScript to show the stands.</p></noscript>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="ink.js?v=372a4322"></script>
-<script src="things.js?v=29d0b60c"></script>
-<script src="attacks.js?v=38467d90"></script>
-<script src="moves.js?v=c8839763"></script>
+<script src="ink.js?v=ad8c2c17"></script>
+<script src="things.js?v=07989b66"></script>
+<script src="attacks.js?v=5d57db4a"></script>
+<script src="moves.js?v=e892c164"></script>
 <script>
 {
 const $=id=>document.getElementById(id),T=window.THREE,main=document.querySelector('main');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let all=[],cur=null,model=null,part=0,jojo=true,t=1,spin=!calm,thumbs={},facts=null,open=false,song='',state='off',failed='',yt=null,up=false,cue='',phase=-1,runs=0,wait=0,check=0,late=0,pull=0,view=[1,1,0],lift=0,nudge=0,edge=null;
-let lore=null,told=null,later=null,under=false,gap=[0,0,0],give=0,grab=null;
+let lore=null,told=null,later=null,under=false,gap=[0,0,0],give=0,grab=null,lent=null,next=null,due='';
 const light=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>120};
 
 // ---------- scene ----------
@@ -252,7 +253,7 @@ function measure(m){setPose(m,1);const a=box(m);setPose(m,0);const b=box(m);
   const f=x=>({c:x.getCenter(new T.Vector3),s:x.getSize(new T.Vector3),floor:x.min.y});return[f(b),f(a)]}
 function distance(s,asp){const w=Math.hypot(s.x,s.z),h=Math.tan(cam.fov*Math.PI/360);return Math.max(s.y/2/h,w/2/h/asp)*1.42+Math.min(w,1.2)/2}
 // Where the camera goes for the pose that is on: its place, and what it looks at.
-function seat(){const f=model.fit[jojo?1:0],c=f.c,d=distance(f.s,cam.aspect),a=(jojo?cur.az:22)*Math.PI/180,e=(jojo?Math.max(cur.el,-6):6)*Math.PI/180;
+function seat(){const f=model.fit[jojo?1:0],c=f.c,d=distance(f.s,cam.aspect),a=(jojo?who().az:22)*Math.PI/180,e=(jojo?Math.max(who().el,-6):6)*Math.PI/180;
   return[new T.Vector3(c.x-Math.sin(a)*Math.cos(e)*d,c.y+Math.sin(e)*d,c.z+Math.cos(a)*Math.cos(e)*d),c.clone()]}
 function home(){const[p,c]=seat();cam.position.copy(p);orb.target.copy(c);orb.update()}
 // Attack buttons go in a column at the side when there is room next to the stand, and in a row under it when there is not.
@@ -264,12 +265,12 @@ function size(){const m=$('stage').parentElement,w=m.clientWidth,h=m.clientHeigh
   if(model&&fx.on)fx.refit();else if(model){const s=model.fit[jojo?1:0].s;cam.position.sub(orb.target).multiplyScalar(distance(s,w/h)/distance(s,was)).add(orb.target);orb.update();gl.render(scene,cam)}}
 
 // ---------- choosing ----------
+const whose=()=>`Part ${cur.part}, ${cur.user}`;
+function dress(c){const b=document.body.style;ink.dress(c);b.setProperty('--bg',c);b.setProperty('--ink',light(c)?'#15101c':'#fffdf6');b.setProperty('--dot',light(c)?'rgba(0,0,0,.13)':'rgba(255,255,255,.13)')}
 function show(s,push=true){if(!s)return;fx.stop(true);about();tell();
-  if(model){scene.remove(model.top);drop(model)}
-  cur=s;model=build(s);model.fit=measure(model);t=jojo?1:0;setPose(model,t);scene.add(model.top);
-  ink.dress(s.bg);document.body.style.setProperty('--bg',s.bg);document.body.style.setProperty('--ink',light(s.bg)?'#15101c':'#fffdf6');
-  document.body.style.setProperty('--dot',light(s.bg)?'rgba(0,0,0,.13)':'rgba(255,255,255,.13)');
-  $('name').textContent=s.name;$('who').textContent=`Part ${s.part}, ${s.user}`;
+  if(model){scene.remove(model.top);drop(model)}if(lent)drop(lent.own);lent=null;due='';$('fuse').style.transform='';
+  cur=s;model=build(s);model.fit=measure(model);t=jojo?1:0;setPose(model,t);scene.add(model.top);dress(s.bg);
+  $('name').textContent=s.name;$('who').textContent=whose();
   if(push){try{history.replaceState(null,'','#'+s.id)}catch{}}
   home();mark();moves();card()}
 function mark(){for(const b of $('list').querySelectorAll('button')){const on=b.dataset.id===cur.id;b.setAttribute('aria-current',on);
@@ -299,6 +300,20 @@ addEventListener('hashchange',()=>{const s=all.find(x=>'#'+x.id===location.hash)
   b.textContent=n;b.setAttribute('aria-pressed',p===0);b.onclick=()=>{part=p;for(const x of bar.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);list()};bar.append(b)}
   const q=document.createElement('input');q.id='q';q.type='search';q.placeholder='Find a stand';q.setAttribute('aria-label','Find a stand or its user');q.oninput=list;const a=document.createElement('a');a.href='credits.html';a.textContent='Credits';bar.append(q,a)}
 
+// ---------- somebody else for ten seconds ----------
+// ALL MY FELLAS can turn into any other stand. It stands in his place with its own attacks, and then he is back.
+const who=()=>lent?lent.s:cur,seen=[];
+function trade(m){scene.remove(model.top);model=m;t=jojo?1:0;vel=0;setPose(m,t);scene.add(m.top);dress(who().bg);moves();shape()}
+function become(n){if(n==='soon'){if(next)return;const a=all.filter(s=>s!==cur&&s.id!=='iggy'&&fx.list[s.id]&&!seen.includes(s.id)),s=a[Math.random()*a.length|0];if(seen.push(s.id)>40)seen.shift();const x=next={s,m:build(s)};x.m.fit=measure(x.m);x.m.ready.then(()=>{x.ok=true});fx.warm(s.id)}else due=n}
+// The card of that attack says who it is now.
+function says(t){if(!told||told[0].n!=='Random Stand')return;const i=$('move').lastChild;i.lang='en';i.textContent=t}
+function swap(){const n=due;if(n==='now'&&next&&!next.ok)return;due='';if(n==='now'&&next&&!lent){lent={s:next.s,own:model,left:10,show:true};const m=next.m;next=null;trade(m);says(lent.s.name);fx.play(m,fx.extra.reveal)}
+  else if(n==='back'&&lent){const m=lent.own,x=model;lent=null;fx.stop(true);trade(m);drop(x);$('who').textContent=whose();$('fuse').style.transform='';says('');fx.play(m,fx.extra.reveal)}}
+function lend(dt){if(!lent)return;const L=lent,n=Math.max(0,Math.ceil(L.left-=dt)),s=`Now ${L.s.name}, ${n} ${n===1?'second':'seconds'} left`;if(s!==L.said&&!L.going)$('who').textContent=L.said=s;$('fuse').style.transform=`scaleX(${L.going?0:n&&L.left/10})`;
+  if(fx.on)return;
+  // It shows one of its attacks right away. When the time is up, an attack that is still going may finish.
+  if(L.show){L.show=false;const a=fx.list[L.s.id],i=Math.random()*a.length|0;tell(a[i],$('moves').querySelectorAll('button')[i]);fx.play(model,a[i])}else if(L.left<=0){L.going=true;fx.play(model,fx.extra.cover)}}
+
 // ---------- attacks ----------
 // Another stand can join in as its own model, the way Sheer Heart Attack does. It is built once and then copied.
 const guests={};
@@ -307,12 +322,12 @@ function guest(name){const s=all.find(x=>x.id===name);if(!s)return null;
     g.traverse(o=>{if(o.geometry)o.geometry.keep=o.material.keep=1});guests[name]=g}
   const top=new T.Group(),a=[],b=[],c=guests[name].clone();guests[name].traverse(o=>a.push(o));c.traverse(o=>b.push(o));
   a.forEach((o,i)=>{b[i].ink=o.ink;b[i].customDepthMaterial=o.customDepthMaterial});top.add(c);return top}
-const fx=window.Attacks(T,{guest,scene,cam,orb,pen:ink,stage:$('stage'),sky:$('sky'),rays:$('rays'),lens:$('lens'),calm,jojo:()=>jojo,homeView:seat,
+const fx=window.Attacks(T,{guest,become,scene,cam,orb,pen:ink,stage:$('stage'),sky:$('sky'),rays:$('rays'),lens:$('lens'),calm,jojo:()=>jojo,homeView:seat,
   ink:c=>c?main.style.setProperty('--ink',c):main.style.removeProperty('--ink'),over:()=>tell(),settle:m=>{if(m===model){t=jojo?1:0;vel=0;setPose(model,t)}},
   edges:()=>{if(edge)return edge;const[up,low]=inset(true),[w,,c]=view,side=main.classList.contains('side');return edge=[side&&!bare()?Math.min(w*.34,Math.max($('moves').offsetWidth,$('name').offsetWidth*.58)+30):8,up+6,gap[0]||(open&&w-c>=250?c:0)+$('stats').offsetWidth-20,low+4]},
   room:()=>{const[w,h,c]=view,[up,low,z]=inset(true);return[(h-up-low)/h/z,(open&&w-c>=250?w-c:w-gap[0]-gap[2])/w/z]}});
-function moves(){fx.warm(cur.id);const l=$('moves'),has=fx.list[cur.id]||[];l.hidden=!has.length;main.classList.toggle('plain',l.hidden);l.replaceChildren(el('h2','','Attacks'));l.scrollTo(0,0);
-  for(const mv of has){const b=el('button','',mv.n);b.onclick=()=>{if(!model)return;about(mv,b);tell(mv,b);fx.play(model,mv)};l.append(b)}main.style.setProperty('--col',l.offsetWidth+26+'px')}
+function moves(){fx.warm(who().id);const l=$('moves'),has=fx.list[who().id]||[];l.hidden=!has.length;main.classList.toggle('plain',l.hidden);l.replaceChildren(el('h2','','Attacks'));l.scrollTo(0,0);
+  for(const mv of has){const b=el('button','',mv.n);b.onclick=()=>{if(!model||lent&&lent.left<=0)return;if(lent)lent.show=false;about(mv,b);tell(mv,b);fx.play(model,mv)};l.append(b)}main.style.setProperty('--col',l.offsetWidth+26+'px')}
 // While an attack plays, its button is marked and its name and what it does are written over the stage.
 function tell(mv,b){for(const x of $('moves').querySelectorAll('button'))x.setAttribute('aria-current',x===b);main.classList.toggle('hitting',!!mv);$('cap').classList.toggle('on',!!mv);if(!mv){if(later&&lore)about(...later,true);return}
   const l=$('moves'),own=b.offsetParent===l;l.scrollTo({left:b.offsetLeft-(own?0:l.offsetLeft)-(l.clientWidth-b.offsetWidth)/2,top:b.offsetTop-(own?0:l.offsetTop)-(l.clientHeight-b.offsetHeight)/2,behavior:calm?'auto':'smooth'});
@@ -331,9 +346,9 @@ function cover(){const[w,h]=view,side=main.classList.contains('side'),lane=side|
 function slide(a,b,ms,ease,end){for(const x of note.getAnimations())x.cancel();const go=!calm&&note.animate([{transform:`translateX(${a})`},{transform:`translateX(${b})`}],{duration:ms,easing:ease,fill:end?'forwards':'none'});if(go)go.onfinish=end||null;else if(end)end()}
 function about(mv,b,now){later=null;if(!mv){if(told)away();return}
   if(!lore){if(lore===null)later=[mv,b];return}
-  const L=lore[cur.id],e=L&&L.m[mv.n];if(!e){if(told)away();return}
-  const again=!!told,dog=cur.id==='iggy',t=$('tale');told=[mv,b];under=false;note.hidden=false;
-  $('move').replaceChildren(el('span','',mv.n),el('i','',mv.j||''));$('move').lastChild.lang='ja';$('tag').querySelector('p').replaceChildren(...cur.name===cur.user?[]:[el('span','',cur.name+', '),cur.user]);
+  const c=who(),L=lore[c.id],e=L&&L.m[mv.n];if(!e){if(told)away();return}
+  const again=!!told,dog=c.id==='iggy',t=$('tale');told=[mv,b];under=false;note.hidden=false;
+  $('move').replaceChildren(el('span','',mv.n),el('i','',mv.j||''));$('move').lastChild.lang='ja';$('tag').querySelector('p').replaceChildren(...c.name===c.user?[]:[el('span','',c.name+', '),c.user]);
   t.replaceChildren(...[['What it does',e[0]],[dog?'Why he does it':'Why they use it',e[1]],e[3]?['How they learned it',e[3]]:[dog?'Where he’s from':'How they got it',L.h],['What happened',e[2]]].map(([h,x],i)=>{const s=el('section','in');s.style.setProperty('--i',i+2);s.append(el('h3','',h),el('p','',x));return s}));t.scrollTop=0;
   shape();
   // Too little room for both: the card waits until the attack is over.
@@ -370,7 +385,7 @@ function wheel(v){const X=144,Y=122,R=70,at=(i,r)=>[X+r*Math.sin(i*Math.PI/3),Y-
 function card(wait='0ms'){$('pull').style.setProperty('--w',wait);const p=$('page'),f=facts&&facts[cur.id],bar=$('song');p.textContent=bar.textContent='';bar.hidden=!f;p.scrollTop=0;
   const put=e=>{e.classList.add('in');e.style.setProperty('--i',p.children.length);p.append(e);return e};
   if(f)put(el('p','ja',f.ja)).lang='ja';
-  put(el('h2','',cur.name));put(el('p','who',$('who').textContent));
+  put(el('h2','',cur.name));put(el('p','who',whose()));
   if(!f){put(el('p','blank',facts===false?'The stats did not load. Reload the page to try again.':'Loading stats'));return}
   if(f.stats){put(wheel(f.stats));put(el('p','key',f.note||'A is the best, E is the weakest.'))}
   else{const b=put(el('p','blank'));const m=el('span','',cur.id==='iggy'?'ワン!':'?');m.setAttribute('aria-hidden','true');b.append(m,el('b','',f.note))}
@@ -428,7 +443,7 @@ function aside(dt){const[w,h,c]=view,on=open&&w-c>=250?1:0,[up,low]=inset(!!fx.o
 // ---------- loop ----------
 let last=performance.now(),vel=0,low=null;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.04,(now-last)/1000);last=now;if(!model)return;
-  edge=null;const goal=jojo?1:0,busy=fx.update(dt);
+  edge=null;const goal=jojo?1:0;let busy=fx.update(dt);if(due){swap();busy=!!fx.on}lend(dt);
   if(!busy&&Math.abs(goal-t)>.0005||!busy&&Math.abs(vel)>.0005){vel+=((goal-t)*170-vel*17)*dt;t+=vel*dt;if(Math.abs(goal-t)<.001&&Math.abs(vel)<.01){t=goal;vel=0}setPose(model,t)}
   const k=Math.max(0,Math.min(1,t)),[a,b]=model.fit,fl=a.floor+(b.floor-a.floor)*k,r=Math.max(a.s.x,b.s.x)*.42;
   const p=model.top.position,z=model.top.scale.x*Math.max(.35,1-Math.max(0,p.y)*.35);blob.visible=model.top.visible&&p.y>-.8;
@@ -451,8 +466,8 @@ async function draw(){const wait=n=>new Promise(r=>setTimeout(r,n));for(const[i,
   rt.dispose();rt.forceContextLoss()}
 
 async function load(){fetch('stats.json?v=648144c7').then(r=>r.ok?r.json():Promise.reject()).then(a=>{facts=Object.fromEntries(a.map(x=>[x.id,x]))}).catch(()=>{facts=false}).finally(()=>{if(cur)card()});
-  fetch('lore.json?v=92ee73c6').then(r=>r.ok?r.json():Promise.reject()).then(a=>{lore=a}).catch(()=>{lore=false}).finally(()=>{if(later)about(...later)});
-  const r=await fetch('stands.json?v=743c73f4');if(!r.ok)throw Error(r.status);
+  fetch('lore.json?v=ec9c0f39').then(r=>r.ok?r.json():Promise.reject()).then(a=>{lore=a}).catch(()=>{lore=false}).finally(()=>{if(later)about(...later)});
+  const r=await fetch('stands.json?v=1f2ec3ae');if(!r.ok)throw Error(r.status);
   const rd=r.body.getReader(),bits=[];let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;bits.push(value);n+=value.length;$('msg').textContent=`Loading stands, ${(n/1048576).toFixed(1)} MB`}
   all=JSON.parse(await new Blob(bits).text());$('msg').hidden=true;
